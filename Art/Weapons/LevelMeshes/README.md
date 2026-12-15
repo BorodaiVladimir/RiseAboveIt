@@ -1,0 +1,35 @@
+# Копьё и арбалет: где что лежит
+
+Всё по оружию собрано в его папку, как у Данилы с мобами: меши в корне, анимации в `Animations/`, монтажи в `Animations/Montage/`. Блюпринты `WB_*` и `Data/` лежат уровнем выше, в `Weapons/`.
+
+```
+Content/RiseAboveIt/Weapons/
+  WB_WeaponBase, WB_Weapon_Spear, WB_Weapon_Crossbow, WB_Weapon_Fists, Data/
+  Spear/
+    SK_Spear_L0 … SK_Spear_L3      меши по уровням улучшения — ставить их
+    SK_Spear                       все детали сразу (для сборки на верстаке), SK_Spear_PhysicsAsset
+    Animations/                    A_FP_Spear_Equip / Idle / Swing / Thrust / Unequip — руки с копьём
+    Animations/Montage/            A_FP_Spear_*_Montage
+    Animations/Weapon/             A_Spear_Level0..3, A_Spear_UpgN_Assemble, A_Spear_UpgN_Crash1..3 — играются на меше копья
+  Crossbow/                        то же; в Animations/Weapon/ ещё A_Crossbow_Fire_L0..3 и Reload_L0..3 (тетива и болт)
+  Sewer/Spear, Sewer/Crossbow/     вариант для Канавы: SK_*_Sewer_L0..L3, SK_*_Sewer, Animations/Weapon/
+```
+
+## Меши по уровням
+
+`SK_Spear_L0` — голое копьё, `L1` добавляет шестерню, `L2` второй клинок, `L3` противовес. У арбалета по уровням добавляются прицел, барабан и двойные плечи со второй тетивой. Скотч на установленных деталях есть, рулончиков скотча нет.
+
+- Скелет у всех мешей один, `Player/FP_Arms/SK_FP_Arms_Skeleton`, такой же, как у рук и полного `SK_Spear`. Поэтому все анимации рук (`A_FP_Spear_*`), выстрел и перезарядка работают на любом уровне.
+- Улучшение в игре — это просто смена меша на компоненте оружия: `Set Skeletal Mesh Asset (SK_Spear_L2)`. Крепление к кости `weapon` рук не меняется.
+- Арбалет: `A_Crossbow_Fire_LN` и `Reload_LN` брать того же уровня, что и меш.
+
+## Полный меш SK_Spear и анимации Weapon/
+
+`SK_Spear` содержит детали всех уровней сразу. Лишние детали прячет поза `A_Spear_LevelN`: кости ненужных деталей в ней сжаты в ноль. Без этой позы, в исходном виде, `SK_Spear` показывает уровень 0. Нужен он для сборки на верстаке: `A_Spear_UpgN_Assemble` и `Crash1..3` проигрываются на отдельном `SK_Spear`, поставленном на верстак (Animation Mode = Use Animation Asset). Проигрывать их на руках или на копье с Leader Pose = руки нельзя, там получатся неподвижные кулаки.
+
+## Что поменялось 13.12
+
+- Анимации и монтажи рук с копьём и арбалетом переехали из `Player/FP_Arms` в папки оружия. Анимации сборки и уровней переехали в `Animations/Weapon/`.
+- Пересохранены с новыми путями `BP_FirstPersonCharacter`, `SK_FP_Arms_Skeleton_AnimBlueprint`, `WB_Weapon_Spear` и `WB_Weapon_Crossbow`. Логика в них не менялась, обновились только ссылки. Все четыре компилируются, недостающих ссылок нет (`ue57_reorg_check.json`).
+- Удалены пять неиспользуемых `FirstPerson/Player/Animations/A_FP_Spear_*`. Это были копии на старом скелете `FirstPerson/Player/SK_FP_Arms_Skeleton`, на них никто не ссылался.
+- Добавлены `SK_*_L0..L3` для копья, арбалета и их канализационных вариантов. FBX и скрипты лежат в этой папке, `Authoring/export_level_meshes.py` пересобирает их из `.blend` художника.

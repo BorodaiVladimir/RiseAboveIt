@@ -1,0 +1,162 @@
+{
+ "SK_Spear": {
+  "L0": {
+   "verts": 808,
+   "tris": 1576,
+   "removed": 2462,
+   "hidden_parts": [
+    "upg1",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L1": {
+   "verts": 1736,
+   "tris": 3284,
+   "removed": 1534,
+   "hidden_parts": [
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L2": {
+   "verts": 2268,
+   "tris": 4192,
+   "removed": 1002,
+   "hidden_parts": [
+    "upg3"
+   ]
+  },
+  "L3": {
+   "verts": 3054,
+   "tris": 5612,
+   "removed": 216,
+   "hidden_parts": []
+  },
+  "full_mesh_verts": 3270,
+  "bones": 112
+ },
+ "SK_Crossbow": {
+  "L0": {
+   "verts": 843,
+   "tris": 1622,
+   "removed": 2030,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg1",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L1": {
+   "verts": 1273,
+   "tris": 2318,
+   "removed": 1600,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L2": {
+   "verts": 2061,
+   "tris": 3674,
+   "removed": 812,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg3"
+   ]
+  },
+  "L3": {
+   "verts": 2657,
+   "tris": 4694,
+   "removed": 216,
+   "hidden_parts": []
+  },
+  "full_mesh_verts": 2873,
+  "bones": 122
+ },
+ "SK_Spear_Sewer": {
+  "L0": {
+   "verts": 818,
+   "tris": 1580,
+   "removed": 1728,
+   "hidden_parts": [
+    "upg1",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L1": {
+   "verts": 1270,
+   "tris": 2344,
+   "removed": 1276,
+   "hidden_parts": [
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L2": {
+   "verts": 1780,
+   "tris": 3196,
+   "removed": 766,
+   "hidden_parts": [
+    "upg3"
+   ]
+  },
+  "L3": {
+   "verts": 2330,
+   "tris": 4144,
+   "removed": 216,
+   "hidden_parts": []
+  },
+  "full_mesh_verts": 2546,
+  "bones": 112
+ },
+ "SK_Crossbow_Sewer": {
+  "L0": {
+   "verts": 1108,
+   "tris": 2108,
+   "removed": 1729,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg1",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L1": {
+   "verts": 1454,
+   "tris": 2644,
+   "removed": 1383,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L2": {
+   "verts": 1977,
+   "tris": 3482,
+   "removed": 860,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg3"
+   ]
+  },
+  "L3": {
+   "verts": 2621,
+   "tris": 4574,
+   "removed": 216,
+   "hidden_parts": []
+  },
+  "full_mesh_verts": 2837,
+  "bones": 122
+ }
+}
