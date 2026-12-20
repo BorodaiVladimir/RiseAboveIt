@@ -1,0 +1,54 @@
+{
+  "fps": 30,
+  "idle_loop_frames": 60,
+  "cast_frames": 77,
+  "shake_peaks": [
+    12,
+    18,
+    24
+  ],
+  "release_frame": 37,
+  "landing_frame": 56,
+  "contact_time_s": 0.6310050189495087,
+  "horizontal_release_to_impact_m": 3.0683327727739917,
+  "release_velocity_blender_m_s": [
+    0.3499999940395355,
+    -4.849999904632568,
+    1.0199999809265137
+  ],
+  "release_grip_blender_m": [
+    -0.10999999940395355,
+    -0.6629999876022339,
+    -0.08500000089406967
+  ],
+  "ground_blender_z_m": -1.53,
+  "scale": 0.6,
+  "mesh_local_grip_m": [
+    -0.14300000667572021,
+    0.0,
+    0.03700000047683716
+  ],
+  "attachment_location_blender_m": [
+    0.08580000698566437,
+    -0.0,
+    -0.022200001403689384
+  ],
+  "idle": {
+    "sample_count": 61,
+    "grip_tracking_max_m": 2.0967792390987707e-07,
+    "attachment_max_m": 6.143906154658885e-08,
+    "finger_intersecting_frames": 0,
+    "thumb_min_clearance_m": 0.0006047758361091837,
+    "thumbnail_min_camera_facing_dot": 0.9132717102766037,
+    "min_prop_height_after_release_m": null
+  },
+  "cast": {
+    "sample_count": 78,
+    "grip_tracking_max_m": 2.0914776396182476e-07,
+    "attachment_max_m": 2.669762502188819e-07,
+    "finger_intersecting_frames": 0,
+    "thumb_min_clearance_m": 0.0006048203824320807,
+    "thumbnail_min_camera_facing_dot": 0.562157392501831,
+    "min_prop_height_after_release_m": -1.5299999713897705
+  }
+}

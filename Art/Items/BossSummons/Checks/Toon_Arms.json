@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "unchanged_source_vertices": 904,
+  "outline_vertices": 904,
+  "duplicated_skin_weights_verified": true,
+  "skeleton_bones": 42,
+  "thumb_palm_join_uv_corners_adjusted": 748,
+  "fingertip_details": {
+    "nails": 10,
+    "healed_marks": 8,
+    "decal_vertices": 182,
+    "each_follows_distal_bone": true
+  },
+  "slots": [
+    "M_Palette_Toon",
+    "M_Outline"
+  ],
+  "contour_mm": {
+    "digits": 1.3,
+    "palm": 1.9,
+    "sleeve": 2.9
+  }
+}

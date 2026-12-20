@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "mesh": "/Game/RiseAboveIt/Player/FP_Arms/SK_FP_Arms_Toon.SK_FP_Arms_Toon",
+  "fbx_sha256": "6c068c2c4c0a2119add10d9b28145219e0f06aeb325a17115579ffc03aad6a7c",
+  "reused_skeleton": "/Game/RiseAboveIt/Player/FP_Arms/SK_FP_Arms_Skeleton.SK_FP_Arms_Skeleton",
+  "reused_physics": "/Game/RiseAboveIt/Player/FP_Arms/SK_FP_Arms_PhysicsAsset.SK_FP_Arms_PhysicsAsset",
+  "materials": [
+    "/Game/RiseAboveIt/Materials/M_Palette_Toon.M_Palette_Toon",
+    "/Game/RiseAboveIt/Materials/M_Outline.M_Outline"
+  ],
+  "bounds_extent_cm": [
+    41.76597213745117,
+    66.85122871398926,
+    20.864240884780884
+  ],
+  "mouse_lure": {
+    "mesh": "/Game/RiseAboveIt/Items/BossSummons/SM_BossSummon_MouseLure.SM_BossSummon_MouseLure",
+    "fbx_sha256": "7d7e4911029ec653b8fd0032944ad2bc027339eb8c7596d03c4444dc62926aac",
+    "materials": [
+      "/Game/RiseAboveIt/Materials/M_Palette_Toon.M_Palette_Toon",
+      "/Game/RiseAboveIt/Materials/M_Outline.M_Outline"
+    ],
+    "dimensions_cm": [
+      44.07916069030762,
+      43.218048095703125,
+      34.63011014461517
+    ]
+  }
+}

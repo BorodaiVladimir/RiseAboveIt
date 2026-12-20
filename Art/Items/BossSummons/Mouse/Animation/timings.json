@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "fps": 30,
+  "idle_loop_frames": 60,
+  "cast_frames": 54,
+  "scale": 0.72,
+  "shake_frames": [],
+  "release_frame": 14,
+  "landing_frame": 35,
+  "flight_distance_m": 3.0843894446657005,
+  "release_velocity_blender_m_s": [
+    0.20000000298023224,
+    -4.550000190734863,
+    1.4299999475479126
+  ],
+  "idle": {
+    "samples": 61,
+    "hand_prop_overlap_pairs": 0,
+    "max_attachment_error_m": 3.332000937312528e-08,
+    "palm_gap_m": [
+      0.0028158601373434065,
+      0.0028160458803176878
+    ],
+    "elbow_deg": {}
+  },
+  "cast": {
+    "samples": 55,
+    "hand_prop_overlap_pairs": 0,
+    "max_attachment_error_m": 5.960464477539063e-08,
+    "palm_gap_m": [
+      0.0028157387673854828,
+      0.0028159788250923154
+    ],
+    "elbow_deg": {
+      "8": 54.4585257620482,
+      "14": 124.67010420316542
+    }
+  }
+}

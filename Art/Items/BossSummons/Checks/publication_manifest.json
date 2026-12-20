@@ -1,0 +1,197 @@
+[
+  {
+    "path": "Art/Items/BossSummons/README.md",
+    "sha256": "e724c75221ab73ef2937e74f9ddd8de6ee4998883fb545ab3faa1824ac2b31e4",
+    "size": 2310
+  },
+  {
+    "path": "Art/Items/BossSummons/Checks/UE_5_8_4.json",
+    "sha256": "96f5dfd3432f5326c4b50eff9ba37ed92effd7e2f40e2b4ca23b17a63e357cbe",
+    "size": 2003
+  },
+  {
+    "path": "Art/Items/BossSummons/Checks/Toon_Arms.json",
+    "sha256": "3a587a7c6698a30c1aae08249f65a21433942e70e8dd2853784fa94242b7fcb7",
+    "size": 488
+  },
+  {
+    "path": "Art/Items/BossSummons/Checks/UE_Toon_Arms_And_Mouse.json",
+    "sha256": "08024c745b3b5277283fe499e9b3b105c40ecdffb411b67949f1671918749480",
+    "size": 1162
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/FrogRatchet.blend",
+    "sha256": "7b3bdfab9f96a6660c6ad51e3799ba266cb2d56d052771984878176e3568d0b6",
+    "size": 137292
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/FrogRatchet.png",
+    "sha256": "43206dd805bcbfbbea067d72923d1f73ae9bbf06508da700fd5a28d07ce55e73",
+    "size": 299849
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/FrogRatchet_Reverse.png",
+    "sha256": "362b1e16748d94ba5bc159b0058fda84cf88ea5011202a0656a164dc3d17614e",
+    "size": 293823
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/SM_BossSummon_FrogRatchet.fbx",
+    "sha256": "69cb6f4127cf66bd010a4783f5a69a4047dc9de579abbb6356dab70f7397550e",
+    "size": 103068
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/README.md",
+    "sha256": "7d95f06950825140ff9d668cd15c2d550e48fa75520c6458f32eafb9a1422656",
+    "size": 2678
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/timings.json",
+    "sha256": "e20f1512f2fac80100868cfca9bd0b80a883162e5c460d2b11da36409724aae3",
+    "size": 1442
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/SM_BossSummon_FrogRatchet_Handheld.fbx",
+    "sha256": "54c49d3a748c666412e98e19c857937feb5dd8199c19ec7c1c19917642b5e697",
+    "size": 103644
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/FrogRatchet_Toon.blend",
+    "sha256": "22a1e1d80a5b606c3bbbc0535a0fafcf24efeb22172edbc66feaa1c249dd4654",
+    "size": 1420767
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/Grip_Toon.png",
+    "sha256": "e1f540c4f9d6533ff25322cb38d5270b87ba4122d63dd7bc02a30d29feb2a2a6",
+    "size": 152719
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/Grip_Toon_Detail.png",
+    "sha256": "0f064d34589066fecccb0ffd13270a9f8263ad971bbab9fcdd0295a6886bfc97",
+    "size": 381612
+  },
+  {
+    "path": "Art/Items/BossSummons/ToonArms/README.md",
+    "sha256": "04901aa0290653f7dfcad197a7b826ec505a11a48bebc21305e99b1b005447f1",
+    "size": 2174
+  },
+  {
+    "path": "Art/Items/BossSummons/ToonArms/SK_FP_Arms_Toon.fbx",
+    "sha256": "6c068c2c4c0a2119add10d9b28145219e0f06aeb325a17115579ffc03aad6a7c",
+    "size": 191628
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/README.md",
+    "sha256": "62579f2ef6dc70f5c4f293ac5e699e0d7c01dc079c2f75b81dc39a24743bc6e6",
+    "size": 1256
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/MouseLure.blend",
+    "sha256": "4756411a87a31222877c5e36691ff6e08605fc288b23f10f747b9b76a9004662",
+    "size": 138173
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/MouseLure.png",
+    "sha256": "a7597ef145268d10d1fa2c001f54b54d6415a0232e4013447fac06f134c5f754",
+    "size": 398450
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/MouseLure_Reverse.png",
+    "sha256": "c75253c8fdd8863db51d3dbca1b04ba1cb99243c83603d8e16a21bed8657fd82",
+    "size": 414273
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/SM_BossSummon_MouseLure.fbx",
+    "sha256": "7d7e4911029ec653b8fd0032944ad2bc027339eb8c7596d03c4444dc62926aac",
+    "size": 105100
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/README.md",
+    "sha256": "7ce7c81fb8da260eeaef1bdef7b006a2ac4afdfc8b5c7a31fb45001611714973",
+    "size": 1968
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/timings.json",
+    "sha256": "7650c611f1448dce9cf14d87909083cc34efaece1b9afbf121232b690cb2a60a",
+    "size": 880
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/MouseLure_FirstPerson.blend",
+    "sha256": "b407ea636979f97aff4eec34bcf84ab4c4f013e88bbb2c1524012e43e65c4a58",
+    "size": 1560949
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/MouseLure_FirstPerson.mp4",
+    "sha256": "be94c5f043f8e12ae760b96047e5a112cf833bdaf166888a7c25fd7dd8e02dbe",
+    "size": 130978
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/MouseLure_Grip.png",
+    "sha256": "7876e943d1c0d9442cc0682c0a3140586295868bc9fb3ea9115409dc08475155",
+    "size": 149570
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/MouseLure_Grip_Detail.png",
+    "sha256": "c0c9c69bab76b446cab14d3e6165343313d28454ab2196e9c8ab5718f13863a0",
+    "size": 308772
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/A_FP_MouseSummon_Idle.fbx",
+    "sha256": "cbf450e14e7e10a9dfa1e97317ed2cd066fa9a1870fc8a4c91cf81ba8c75243d",
+    "size": 400668
+  },
+  {
+    "path": "Content/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_MouseSummon_Idle.uasset",
+    "sha256": "959d158ac345eab825cc8358e5ef74daba9fe38a31fcb1a599e079aacd18ac0a",
+    "size": 74304
+  },
+  {
+    "path": "Art/Items/BossSummons/Mouse/Animation/A_FP_MouseSummon_Cast.fbx",
+    "sha256": "c2e12df3b613769d6aa677791a7559a9fdcc2bd0b9aee232bc01a1476a9b98eb",
+    "size": 386732
+  },
+  {
+    "path": "Content/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_MouseSummon_Cast.uasset",
+    "sha256": "ec7b2678e376a45b50319476ef9535fe019f8b553f60cbc8823213f4edbe8231",
+    "size": 152384
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/A_FP_FrogSummon_Idle.fbx",
+    "sha256": "ecca924f13dd687d555ca420b74f0ae7a86213d7a176ad251ee7908be350069d",
+    "size": 395004
+  },
+  {
+    "path": "Content/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_FrogSummon_Idle.uasset",
+    "sha256": "cf4f4d061e51696bfae52a53be40545685f54d0275cfb29cb21c8f938c45d206",
+    "size": 74277
+  },
+  {
+    "path": "Art/Items/BossSummons/Frog/Animation/A_FP_FrogSummon_Cast.fbx",
+    "sha256": "24577a913e2ffa5a3f984a5139e8adeb957fbaf6e5d23bd1d6ab84ff1501454a",
+    "size": 437100
+  },
+  {
+    "path": "Content/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_FrogSummon_Cast.uasset",
+    "sha256": "39aad64fcdc4d8f70e2d0d8e62d3b496adfd7eda16e976b421f49d23e8f70da3",
+    "size": 197253
+  },
+  {
+    "path": "Content/RiseAboveIt/Items/BossSummons/SM_BossSummon_FrogRatchet.uasset",
+    "sha256": "6a74ae4eeb87a782d504e659fc8b086e8c299af62c0434fee9d59f0247c82a6f",
+    "size": 104400
+  },
+  {
+    "path": "Content/RiseAboveIt/Items/BossSummons/SM_BossSummon_FrogRatchet_Handheld.uasset",
+    "sha256": "baae59195f74bd8efc39d2b518d18252c5e5002b8e586984cfef593faef96006",
+    "size": 104439
+  },
+  {
+    "path": "Content/RiseAboveIt/Items/BossSummons/SM_BossSummon_MouseLure.uasset",
+    "sha256": "2006dc310baf393cbd2c6f96194af6c8804a23eacb2e4d3a5d8890c98041ee59",
+    "size": 103729
+  },
+  {
+    "path": "Content/RiseAboveIt/Player/FP_Arms/SK_FP_Arms_Toon.uasset",
+    "sha256": "79f0b9a937ccc07149b8d8d462e0141bc67a97bb5404333c97da2acee6d20a33",
+    "size": 680339
+  }
+]

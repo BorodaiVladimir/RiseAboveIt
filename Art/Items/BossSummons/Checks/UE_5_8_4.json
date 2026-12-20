@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "clips": {
+    "A_FP_MouseSummon_Idle": {
+      "asset": "/Game/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_MouseSummon_Idle.A_FP_MouseSummon_Idle",
+      "frames": 60,
+      "fbx_sha256": "cbf450e14e7e10a9dfa1e97317ed2cd066fa9a1870fc8a4c91cf81ba8c75243d",
+      "loop_error_cm": 0.0
+    },
+    "A_FP_MouseSummon_Cast": {
+      "asset": "/Game/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_MouseSummon_Cast.A_FP_MouseSummon_Cast",
+      "frames": 54,
+      "fbx_sha256": "c2e12df3b613769d6aa677791a7559a9fdcc2bd0b9aee232bc01a1476a9b98eb",
+      "horizontal_flight_to_sampled_landing_cm": 313.0460714288995
+    },
+    "A_FP_FrogSummon_Idle": {
+      "asset": "/Game/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_FrogSummon_Idle.A_FP_FrogSummon_Idle",
+      "frames": 60,
+      "fbx_sha256": "ecca924f13dd687d555ca420b74f0ae7a86213d7a176ad251ee7908be350069d",
+      "loop_error_cm": 0.0
+    },
+    "A_FP_FrogSummon_Cast": {
+      "asset": "/Game/RiseAboveIt/Player/FP_Arms/BossSummons/A_FP_FrogSummon_Cast.A_FP_FrogSummon_Cast",
+      "frames": 77,
+      "fbx_sha256": "24577a913e2ffa5a3f984a5139e8adeb957fbaf6e5d23bd1d6ab84ff1501454a",
+      "horizontal_flight_to_sampled_landing_cm": 306.5198896659838
+    }
+  },
+  "statics": {
+    "SM_BossSummon_FrogRatchet": {
+      "asset": "/Game/RiseAboveIt/Items/BossSummons/SM_BossSummon_FrogRatchet.SM_BossSummon_FrogRatchet",
+      "width_cm": 63.12879943847656,
+      "fbx_sha256": "69cb6f4127cf66bd010a4783f5a69a4047dc9de579abbb6356dab70f7397550e"
+    },
+    "SM_BossSummon_FrogRatchet_Handheld": {
+      "asset": "/Game/RiseAboveIt/Items/BossSummons/SM_BossSummon_FrogRatchet_Handheld.SM_BossSummon_FrogRatchet_Handheld",
+      "width_cm": 37.87727928161621,
+      "fbx_sha256": "54c49d3a748c666412e98e19c857937feb5dd8199c19ec7c1c19917642b5e697"
+    }
+  },
+  "skeleton": "/Game/RiseAboveIt/Player/FP_Arms/SK_FP_Arms_Skeleton.SK_FP_Arms_Skeleton"
+}
