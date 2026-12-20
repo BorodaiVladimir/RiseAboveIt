@@ -12,7 +12,14 @@ Content/RiseAboveIt/Weapons/
     Animations/Montage/            A_FP_Spear_*_Montage
     Animations/Weapon/             A_Spear_Level0..3, A_Spear_UpgN_Assemble, A_Spear_UpgN_Crash1..3 — играются на меше копья
   Crossbow/                        то же; в Animations/Weapon/ ещё A_Crossbow_Fire_L0..3 и Reload_L0..3 (тетива и болт)
-  Sewer/Spear, Sewer/Crossbow/     вариант для Канавы: SK_*_Sewer_L0..L3, SK_*_Sewer, Animations/Weapon/
+  Sewer/                           оружие второй локации (Канава), раскладка та же
+    Spear/
+      SK_Spear_Sewer_L0 … L3       меши по уровням — ставить их
+      SK_Spear_Sewer               все детали сразу (для верстака), SK_Spear_Sewer_PhysicsAsset
+      Animations/Weapon/           A_Spear_Sewer_Level0..3, UpgN_Assemble, UpgN_Crash1..3
+    Crossbow/                      то же; в Animations/Weapon/ ещё Fire_L0..3 и Reload_L0..3
+    Fists/                         улучшения кулаков: SK_FP_Fists_Sewer_Upg1..3
+    Materials/                     M_Palette_Sewer, T_Palette_Sewer — своя палитра второй локации
 ```
 
 ## Меши по уровням
@@ -22,6 +29,12 @@ Content/RiseAboveIt/Weapons/
 - Скелет у всех мешей один, `Player/FP_Arms/SK_FP_Arms_Skeleton`, такой же, как у рук и полного `SK_Spear`. Поэтому все анимации рук (`A_FP_Spear_*`), выстрел и перезарядка работают на любом уровне.
 - Улучшение в игре — это просто смена меша на компоненте оружия: `Set Skeletal Mesh Asset (SK_Spear_L2)`. Крепление к кости `weapon` рук не меняется.
 - Арбалет: `A_Crossbow_Fire_LN` и `Reload_LN` брать того же уровня, что и меш.
+
+## Оружие второй локации (Sewer)
+
+Устроено так же, как на Земле. Отличаются только вид деталей и палитра, скелет у всех общий. Своих анимаций рук у него нет, и это нарочно: руки держат копьё и арбалет Канавы так же, поэтому `A_FP_Spear_*`, `A_FP_Crossbow_*` и их монтажи берутся из `Weapons/Spear/Animations` и `Weapons/Crossbow/Animations`. Отдельная копия разъехалась бы с основной при первой же правке. Если для Канавы понадобятся свои удары, их кладём в `Sewer/<оружие>/Animations/` и `Animations/Montage/`, как у Земли.
+
+Улучшение второй локации — это смена меша: `SK_Spear_Sewer_L2` и так далее. Для арбалета берутся `A_Crossbow_Sewer_Fire_LN` и `Reload_LN` того же уровня.
 
 ## Полный меш SK_Spear и анимации Weapon/
 
@@ -33,3 +46,7 @@ Content/RiseAboveIt/Weapons/
 - Пересохранены с новыми путями `BP_FirstPersonCharacter`, `SK_FP_Arms_Skeleton_AnimBlueprint`, `WB_Weapon_Spear` и `WB_Weapon_Crossbow`. Логика в них не менялась, обновились только ссылки. Все четыре компилируются, недостающих ссылок нет (`ue57_reorg_check.json`).
 - Удалены пять неиспользуемых `FirstPerson/Player/Animations/A_FP_Spear_*`. Это были копии на старом скелете `FirstPerson/Player/SK_FP_Arms_Skeleton`, на них никто не ссылался.
 - Добавлены `SK_*_L0..L3` для копья, арбалета и их канализационных вариантов. FBX и скрипты лежат в этой папке, `Authoring/export_level_meshes.py` пересобирает их из `.blend` художника.
+
+## Что поменялось 20.12
+
+- У оружия второй локации, как у Земли, появилась своя физика: `Sewer/Spear/SK_Spear_Sewer_PhysicsAsset` и `Sewer/Crossbow/SK_Crossbow_Sewer_PhysicsAsset`. Это копии физики земного оружия, скелет у них общий. Они назначены на `SK_*_Sewer` и все `SK_*_Sewer_L0..L3`. Проверено в UE 5.8. Блюпринты и анимации не менялись.
