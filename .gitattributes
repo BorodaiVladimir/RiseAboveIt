@@ -65,3 +65,6 @@ Art/Mobs/RatBoss/Blender/*.blend filter=lfs diff=lfs merge=lfs -text
 Art/Mobs/RatBoss/Preview/*.mp4 filter=lfs diff=lfs merge=lfs -text
 Art/Environment/Basement/FBX/*.fbx filter=lfs diff=lfs merge=lfs -text
 Art/Environment/Basement/Blender/*.blend filter=lfs diff=lfs merge=lfs -text
+Art/Player/FP_Arms/WeaponAnims/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Art/Player/FP_Arms/WeaponAnims/**/*.blend filter=lfs diff=lfs merge=lfs -text
+Art/Player/FP_Arms/WeaponAnims/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
