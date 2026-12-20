@@ -1,0 +1,46 @@
+  ok   выгрузка: 11 FBX SM_Basement_*
+  ok   у SM_Basement_Barricade есть UCX
+  ok   у SM_Basement_Boiler есть UCX
+  ok   у SM_Basement_Boundary есть UCX
+  ok   у SM_Basement_Boxes есть UCX
+  ok   у SM_Basement_Ceiling есть UCX
+  ok   у SM_Basement_Junk есть UCX
+  ok   у SM_Basement_Room есть UCX
+  ok   у SM_Basement_SafeZone есть UCX
+  ok   у SM_Basement_Shelf есть UCX
+  ok   у SM_Basement_Tube есть UCX
+CHECK узлов 27315
+  ok   PlayerStart на проходимом полу (-67.0, 6.5, 0.95)
+CHECK достижимо 16453 узлов (4113 м²)
+  ok   от старта доходим до верстака в коробке
+  ok   доходим до центра арены (слив)
+  ok   втулка проходима насквозь: x -28.8…-14.2
+  ok   без втулки за завал не пройти
+  ok   по доске забираемся на вторую полку: 979 узлов на ней
+  ok   выше второй полки не забраться: max z 11.59
+  ok   под нижней полкой есть лаз: 959 узлов
+  ok   за невидимую стену к коробкам не выйти
+  ok   Spawn_Ground_01 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Ground_01: стоит на достижимой поверхности (z 0.00)
+  ok   Spawn_Ground_02 не в коллизии: до UCX 0.75 м
+  ok   Spawn_Ground_02: стоит на достижимой поверхности (z 0.00)
+  ok   Spawn_Ground_03 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Ground_03: стоит на достижимой поверхности (z 0.00)
+  ok   Spawn_Ground_04 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Ground_04: стоит на достижимой поверхности (z 0.00)
+  ok   Spawn_Ground_05 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Ground_05: стоит на достижимой поверхности (z 0.00)
+  ok   Spawn_Spider_01 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Spider_02 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Spider_03 не в коллизии: до UCX 0.90 м
+  ok   Spawn_Bat_01 не в коллизии: до UCX 6.40 м
+  ok   Spawn_Bat_01 под потолком, ниже балок (z 33.0)
+  ok   Spawn_Bat_02 не в коллизии: до UCX 6.40 м
+  ok   Spawn_Bat_02 под потолком, ниже балок (z 33.0)
+  ok   Spawn_Bat_03 не в коллизии: до UCX 6.40 м
+  ok   Spawn_Bat_03 под потолком, ниже балок (z 33.0)
+  ok   Loot_Shelf не в коллизии: до UCX 0.90 м
+  ok   Loot_Shelf: стоит на достижимой поверхности (z 11.30)
+  ok   Spawn_Boss не в коллизии: до UCX 0.90 м
+  ok   Spawn_Boss: стоит на достижимой поверхности (z 0.00)
+CHECK PASS

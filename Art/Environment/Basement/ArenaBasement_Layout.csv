@@ -1,0 +1,36 @@
+Label,Kind,Asset,X,Y,Z,Yaw,Note
+SM_Basement_Room,StaticMesh,SM_Basement_Room,0,0,0,0,
+SM_Basement_Ceiling,StaticMesh,SM_Basement_Ceiling,0,0,0,0,
+SM_Basement_Junk,StaticMesh,SM_Basement_Junk,0,0,0,0,
+SM_Basement_Boxes,StaticMesh,SM_Basement_Boxes,0,0,0,0,
+SM_Basement_Barricade,StaticMesh,SM_Basement_Barricade,0,0,0,0,
+SM_Basement_Tube,StaticMesh,SM_Basement_Tube,0,0,0,0,
+SM_Basement_Shelf,StaticMesh,SM_Basement_Shelf,0,0,0,0,
+SM_Basement_Boiler,StaticMesh,SM_Basement_Boiler,0,0,0,0,
+SM_Basement_SafeZone,StaticMesh,SM_Basement_SafeZone,0,0,0,0,
+SM_Basement_Cobwebs,StaticMesh,SM_Basement_Cobwebs,0,0,0,0,
+SM_Basement_Boundary,StaticMesh,SM_Basement_Boundary,0,0,0,0,"Hidden in Game, коллизия BlockAll"
+PlayerStart,PlayerStart,,-6700.0,-650.0,95.0,6.9,"у коробки (safe zone), смотрит вдоль стены"
+SafeZone_Workbench,StaticMesh,SM_Safe_Workbench,-7500.0,-965.0,12.0,90.0,верстак из Arena_Earth
+SafeZone_Light,PointLight,,-7560.0,-965.0,518.0,0.0,"светодиод под «потолком» коробки: тёплый, радиус ~12 м"
+SafeZone_Trigger,TriggerBox,,-7390.0,-965.0,300.0,0.0,зона безопасности: 740x810x600 см (коробка и клапан перед ней)
+Spawn_Ground_01,TargetPoint,,-4700.0,200.0,30.0,-149.0,"мыши и крысы — по полу, бегут к игроку"
+Spawn_Ground_02,TargetPoint,,-3400.0,800.0,30.0,-129.8,"мыши и крысы — по полу, бегут к игроку"
+Spawn_Ground_03,TargetPoint,,-600.0,400.0,30.0,-141.3,"мыши и крысы — по полу, бегут к игроку"
+Spawn_Ground_04,TargetPoint,,1200.0,900.0,30.0,-127.6,"мыши и крысы — по полу, бегут к игроку"
+Spawn_Ground_05,TargetPoint,,2800.0,-0.0,30.0,-158.2,"мыши и крысы — по полу, бегут к игроку"
+Spawn_Spider_01,TargetPoint,,0.0,-960.0,30.0,180.0,"паук: под нижней полкой, в лазе"
+Spawn_Spider_02,TargetPoint,,2700.0,-850.0,1160.0,180.0,"паук: на второй полке, у лута"
+Spawn_Spider_03,TargetPoint,,-2150.0,-600.0,930.0,180.0,"паук: на ящике завала, спрыгивает к выходу из втулки"
+Spawn_Bat_01,TargetPoint,,-4400.0,-200.0,3300.0,180.0,"летучая мышь: висит под балкой, пикирует"
+Spawn_Bat_02,TargetPoint,,-1200.0,600.0,3300.0,180.0,"летучая мышь: висит под балкой, пикирует"
+Spawn_Bat_03,TargetPoint,,3600.0,-200.0,3300.0,180.0,"летучая мышь: висит под балкой, пикирует"
+Loot_Shelf,TargetPoint,,2750.0,-1100.0,1160.0,180.0,награда за подъём по доске (лут / сундук)
+Spawn_Boss,TargetPoint,,5200.0,100.0,30.0,180.0,босс вылезает из слива в полу
+BossArena_Trigger,TriggerBox,,5200.0,100.0,600.0,0.0,"арена босса: 3000x3000x1200 см (угол у котла, слив в центре)"
+Light_Bulb,PointLight,,5000.0,-0.0,2400.0,0.0,"голая лампочка над ареной: тёплая, сильная, тени"
+Light_Window,SpotLight,,4600.0,-1300.0,3275.0,0.0,"луч из продуха на пол арены: холодный, объёмный"
+Light_Furnace,PointLight,,5700.0,-750.0,550.0,0.0,"огонь в щели топки: оранжевый, мерцание по желанию"
+Light_Fill_01,PointLight,,-5000.0,-200.0,1200.0,0.0,"слабая холодная подсветка, чтобы в темноте читались силуэты"
+Light_Fill_02,PointLight,,-2000.0,200.0,1400.0,0.0,"слабая холодная подсветка, чтобы в темноте читались силуэты"
+Light_Fill_03,PointLight,,1000.0,400.0,1600.0,0.0,"слабая холодная подсветка, чтобы в темноте читались силуэты"

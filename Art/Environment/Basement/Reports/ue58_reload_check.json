@@ -1,0 +1,11 @@
+{
+ "actors": 37,
+ "folders": {
+  "Arena_Basement": 11,
+  "Arena_Basement/SafeZone": 2,
+  "Arena_Basement/Lighting": 9,
+  "Arena_Basement/Triggers": 2,
+  "Arena_Basement/Spawns": 13
+ },
+ "missing_mesh": []
+}

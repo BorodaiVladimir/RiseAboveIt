@@ -63,3 +63,5 @@ Art/NPC/DitchShopkeeper/Preview/*.mp4 filter=lfs diff=lfs merge=lfs -text
 Art/Mobs/RatBoss/FBX/*.fbx filter=lfs diff=lfs merge=lfs -text
 Art/Mobs/RatBoss/Blender/*.blend filter=lfs diff=lfs merge=lfs -text
 Art/Mobs/RatBoss/Preview/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Art/Environment/Basement/FBX/*.fbx filter=lfs diff=lfs merge=lfs -text
+Art/Environment/Basement/Blender/*.blend filter=lfs diff=lfs merge=lfs -text

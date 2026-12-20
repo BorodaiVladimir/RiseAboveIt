@@ -1,0 +1,76 @@
+{
+ "errors": [],
+ "meshes": {
+  "SM_Basement_Barricade": {
+   "slots": [
+    "M_Palette"
+   ],
+   "ucx": 16
+  },
+  "SM_Basement_Boiler": {
+   "slots": [
+    "M_Palette",
+    "M_Glow"
+   ],
+   "ucx": 2
+  },
+  "SM_Basement_Boundary": {
+   "slots": [
+    "M_Palette_TwoSided"
+   ],
+   "ucx": 1
+  },
+  "SM_Basement_Boxes": {
+   "slots": [
+    "M_Palette"
+   ],
+   "ucx": 28
+  },
+  "SM_Basement_Ceiling": {
+   "slots": [
+    "M_Palette"
+   ],
+   "ucx": 1
+  },
+  "SM_Basement_Cobwebs": {
+   "slots": [
+    "M_Palette_TwoSided"
+   ],
+   "ucx": 0
+  },
+  "SM_Basement_Junk": {
+   "slots": [
+    "M_Palette"
+   ],
+   "ucx": 33
+  },
+  "SM_Basement_Room": {
+   "slots": [
+    "M_Palette",
+    "M_Glow"
+   ],
+   "ucx": 5
+  },
+  "SM_Basement_SafeZone": {
+   "slots": [
+    "M_Palette",
+    "M_Glow"
+   ],
+   "ucx": 8
+  },
+  "SM_Basement_Shelf": {
+   "slots": [
+    "M_Palette"
+   ],
+   "ucx": 38
+  },
+  "SM_Basement_Tube": {
+   "slots": [
+    "M_Palette"
+   ],
+   "ucx": 18
+  }
+ },
+ "actors": 37,
+ "rows": 35
+}
