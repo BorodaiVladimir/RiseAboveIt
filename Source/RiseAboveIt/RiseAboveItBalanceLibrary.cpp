@@ -1,0 +1,703 @@
+#include "RiseAboveItBalanceLibrary.h"
+
+#include "Blueprint/UserWidget.h"
+#include "Blueprint/WidgetBlueprintLibrary.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/Border.h"
+#include "Components/HorizontalBox.h"
+#include "Components/Image.h"
+#include "Components/PanelWidget.h"
+#include "Components/SizeBox.h"
+#include "Components/TextBlock.h"
+#include "Components/VerticalBox.h"
+#include "Components/Widget.h"
+#include "Engine/DataTable.h"
+#include "Engine/Engine.h"
+#include "Engine/Texture2D.h"
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "RiseAboveItBalanceRows.h"
+#include "Styling/SlateBrush.h"
+#include "UObject/UnrealType.h"
+
+namespace
+{
+	const TCHAR* WeaponTablePath = TEXT("/Game/RiseAboveIt/Data/DT_WeaponLevels.DT_WeaponLevels");
+	const TCHAR* RecipeTablePath = TEXT("/Game/RiseAboveIt/Data/DT_CraftRecipes.DT_CraftRecipes");
+	const TCHAR* CostWidgetPath = TEXT("/Game/UI/WBP_ResourceCost.WBP_ResourceCost_C");
+	const TCHAR* InventorySlotPath = TEXT("/Game/UI/WBP_InventorySlot.WBP_InventorySlot_C");
+	const FName FrogRatchetId(TEXT("FrogRatchet"));
+
+	struct FInventoryItemInfo
+	{
+		FName Id;
+		const TCHAR* Label;
+		const TCHAR* IconName;
+	};
+
+	const FInventoryItemInfo InventoryItems[] = {
+		{ FName(TEXT("MosquitoNeedle")), TEXT("Игла комара"), TEXT("MosquitoNeedle") },
+		{ FName(TEXT("Chitin")), TEXT("Хитин клеща"), TEXT("TickChitin") },
+		{ FName(TEXT("Bandage")), TEXT("Бинт"), TEXT("Bandage") },
+		{ FName(TEXT("BearingBall")), TEXT("Шарик подшипника"), TEXT("BearingBall") },
+		{ FName(TEXT("Capacitor")), TEXT("Конденсатор"), TEXT("Capacitor") },
+		{ FName(TEXT("CopperWire")), TEXT("Медная проволока"), TEXT("CopperWire") },
+		{ FName(TEXT("Gear")), TEXT("Шестерёнка"), TEXT("Gear") },
+		{ FName(TEXT("GlassBead")), TEXT("Стеклянная бусина"), TEXT("GlassBead") },
+		{ FName(TEXT("Hair")), TEXT("Волос"), TEXT("Hair") },
+		{ FName(TEXT("RazorShard")), TEXT("Осколок лезвия"), TEXT("RazorShard") },
+		{ FName(TEXT("Tape")), TEXT("Скотч"), TEXT("Tape") },
+		{ FName(TEXT("FrogRatchet")), TEXT("Трещотка"), TEXT("FrogRatchet") },
+	};
+
+	const FName CraftResources[] = {
+		FName(TEXT("MosquitoNeedle")),
+		FName(TEXT("Chitin")),
+		FName(TEXT("Bandage")),
+		FName(TEXT("BearingBall")),
+		FName(TEXT("Capacitor")),
+		FName(TEXT("CopperWire")),
+		FName(TEXT("Gear")),
+		FName(TEXT("GlassBead")),
+		FName(TEXT("Hair")),
+		FName(TEXT("RazorShard")),
+		FName(TEXT("Tape")),
+	};
+
+	UDataTable* LoadBalanceTable(const TCHAR* Path)
+	{
+		return LoadObject<UDataTable>(nullptr, Path);
+	}
+
+	const FCraftRecipeRow* FindRecipe(FName Recipe)
+	{
+		UDataTable* Table = LoadBalanceTable(RecipeTablePath);
+		if (!Table)
+		{
+			return nullptr;
+		}
+		return Table->FindRow<FCraftRecipeRow>(Recipe, TEXT("FindRecipe"));
+	}
+
+	FName CanonicalResource(FName Resource)
+	{
+		if (Resource == FName(TEXT("TickChitin")))
+		{
+			return FName(TEXT("Chitin"));
+		}
+		return Resource;
+	}
+
+	int32 CostFromRow(const FCraftRecipeRow& Row, FName Resource)
+	{
+		const FName Key = CanonicalResource(Resource);
+		if (Key == FName(TEXT("Chitin"))) return Row.Chitin;
+		if (Key == FName(TEXT("MosquitoNeedle"))) return Row.MosquitoNeedle;
+		if (Key == FName(TEXT("Bandage"))) return Row.Bandage;
+		if (Key == FName(TEXT("BearingBall"))) return Row.BearingBall;
+		if (Key == FName(TEXT("Capacitor"))) return Row.Capacitor;
+		if (Key == FName(TEXT("CopperWire"))) return Row.CopperWire;
+		if (Key == FName(TEXT("Gear"))) return Row.Gear;
+		if (Key == FName(TEXT("GlassBead"))) return Row.GlassBead;
+		if (Key == FName(TEXT("Hair"))) return Row.Hair;
+		if (Key == FName(TEXT("RazorShard"))) return Row.RazorShard;
+		if (Key == FName(TEXT("Tape"))) return Row.Tape;
+		return 0;
+	}
+
+	UTexture2D* LoadIconByName(const FString& IconName)
+	{
+		const FString Path = FString::Printf(
+			TEXT("/Game/UI/Images/Icons/Loot/T_UI_Loot_%s.T_UI_Loot_%s"),
+			*IconName,
+			*IconName);
+		return LoadObject<UTexture2D>(nullptr, *Path);
+	}
+
+	UTexture2D* LoadResourceIcon(FName Resource)
+	{
+		const FName Key = CanonicalResource(Resource);
+		for (const FInventoryItemInfo& Item : InventoryItems)
+		{
+			if (Item.Id == Key)
+			{
+				return LoadIconByName(Item.IconName);
+			}
+		}
+		const FString IconName = Key == FName(TEXT("Chitin"))
+			? FString(TEXT("TickChitin"))
+			: Key.ToString();
+		return LoadIconByName(IconName);
+	}
+
+	FText InventoryLabel(FName Resource)
+	{
+		const FName Key = CanonicalResource(Resource);
+		for (const FInventoryItemInfo& Item : InventoryItems)
+		{
+			if (Item.Id == Key)
+			{
+				return FText::FromString(Item.Label);
+			}
+		}
+		return FText::FromName(Key);
+	}
+
+	int32 InventoryCount(const TMap<FName, int32>& Inventory, FName Resource)
+	{
+		const int32* Value = Inventory.Find(CanonicalResource(Resource));
+		return Value ? *Value : 0;
+	}
+
+	void SetNamedInt(UObject* Object, const TCHAR* Name, int32 Value)
+	{
+		if (FIntProperty* Property = FindFProperty<FIntProperty>(Object->GetClass(), Name))
+		{
+			Property->SetPropertyValue_InContainer(Object, Value);
+		}
+	}
+
+	void SetNamedName(UObject* Object, const TCHAR* Name, FName Value)
+	{
+		if (FNameProperty* Property = FindFProperty<FNameProperty>(Object->GetClass(), Name))
+		{
+			Property->SetPropertyValue_InContainer(Object, Value);
+		}
+	}
+
+	void SetNamedObject(UObject* Object, const TCHAR* Name, UObject* Value)
+	{
+		if (FObjectProperty* Property = FindFProperty<FObjectProperty>(Object->GetClass(), Name))
+		{
+			Property->SetObjectPropertyValue_InContainer(Object, Value);
+		}
+	}
+
+	void StyleText(UTextBlock* Block, int32 Size, const TCHAR* Typeface, const FLinearColor& Color)
+	{
+		if (!Block)
+		{
+			return;
+		}
+		FSlateFontInfo Font = Block->GetFont();
+		Font.Size = Size;
+		Font.TypefaceFontName = Typeface;
+		Font.LetterSpacing = 0;
+		Font.SkewAmount = 0.f;
+		Block->SetFont(Font);
+		Block->SetColorAndOpacity(FSlateColor(Color));
+	}
+
+	UUserWidget* FindInventoryWidget(UObject* WorldContextObject)
+	{
+		if (UUserWidget* AsWidget = Cast<UUserWidget>(WorldContextObject))
+		{
+			if (AsWidget->GetClass()->GetName().Contains(TEXT("WBP_Inventory")))
+			{
+				return AsWidget;
+			}
+		}
+
+		APawn* Pawn = UGameplayStatics::GetPlayerPawn(WorldContextObject, 0);
+		if (!Pawn)
+		{
+			return nullptr;
+		}
+		if (FObjectProperty* Property = FindFProperty<FObjectProperty>(Pawn->GetClass(), TEXT("InventoryWidget")))
+		{
+			return Cast<UUserWidget>(Property->GetObjectPropertyValue_InContainer(Pawn));
+		}
+		return nullptr;
+	}
+
+	void StyleInventoryChrome(UUserWidget* InventoryWidget)
+	{
+		if (!InventoryWidget)
+		{
+			return;
+		}
+
+		const FLinearColor Panel(0.047f, 0.051f, 0.043f, 0.94f);
+		const FLinearColor Header(0.086f, 0.094f, 0.082f, 0.98f);
+		const FLinearColor Cream(0.910f, 0.902f, 0.871f, 1.f);
+		const FLinearColor Lime(0.710f, 0.949f, 0.239f, 1.f);
+
+		if (UBorder* Body = Cast<UBorder>(InventoryWidget->GetWidgetFromName(TEXT("Border_0"))))
+		{
+			Body->SetBrushColor(Panel);
+			Body->SetPadding(FMargin(16.f, 14.f));
+		}
+		if (UBorder* TitleBar = Cast<UBorder>(InventoryWidget->GetWidgetFromName(TEXT("Border_1"))))
+		{
+			TitleBar->SetBrushColor(Header);
+			TitleBar->SetPadding(FMargin(16.f, 10.f));
+		}
+		if (UTextBlock* Title = Cast<UTextBlock>(InventoryWidget->GetWidgetFromName(TEXT("TextBlock_115"))))
+		{
+			Title->SetText(FText::FromString(TEXT("Инвентарь")));
+			Title->SetJustification(ETextJustify::Center);
+			StyleText(Title, 22, TEXT("Bold"), Lime);
+		}
+		if (USizeBox* BodyBox = Cast<USizeBox>(InventoryWidget->GetWidgetFromName(TEXT("SizeBox_0"))))
+		{
+			BodyBox->SetWidthOverride(420.f);
+			BodyBox->SetMinDesiredHeight(280.f);
+		}
+		if (USizeBox* TitleBox = Cast<USizeBox>(InventoryWidget->GetWidgetFromName(TEXT("SizeBox_1"))))
+		{
+			TitleBox->SetWidthOverride(420.f);
+		}
+
+		UVerticalBox* RootColumn = Cast<UVerticalBox>(InventoryWidget->GetWidgetFromName(TEXT("VerticalBox_64")));
+		if (RootColumn && !InventoryWidget->GetWidgetFromName(TEXT("InventoryHint")))
+		{
+			UTextBlock* Hint = InventoryWidget->WidgetTree
+				? InventoryWidget->WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InventoryHint"))
+				: nullptr;
+			if (Hint)
+			{
+				Hint->SetText(FText::FromString(TEXT("Tab — закрыть")));
+				Hint->SetJustification(ETextJustify::Center);
+				StyleText(Hint, 13, TEXT("Regular"), FLinearColor(0.557f, 0.553f, 0.518f, 1.f));
+				RootColumn->AddChild(Hint);
+			}
+		}
+	}
+
+	void StyleInventorySlot(UUserWidget* SlotWidget, UTexture2D* Icon, const FText& Label, int32 Amount)
+	{
+		if (!SlotWidget)
+		{
+			return;
+		}
+
+		const FLinearColor Cream(0.910f, 0.902f, 0.871f, 1.f);
+		const FLinearColor Lime(0.710f, 0.949f, 0.239f, 1.f);
+
+		if (USizeBox* Root = Cast<USizeBox>(SlotWidget->GetWidgetFromName(TEXT("SizeBox_81"))))
+		{
+			Root->SetMinDesiredHeight(56.f);
+			Root->SetWidthOverride(380.f);
+		}
+		if (USizeBox* IconBox = Cast<USizeBox>(SlotWidget->GetWidgetFromName(TEXT("SizeBox_161"))))
+		{
+			IconBox->SetWidthOverride(48.f);
+			IconBox->SetHeightOverride(48.f);
+		}
+		if (UImage* Image = Cast<UImage>(SlotWidget->GetWidgetFromName(TEXT("Image_173"))))
+		{
+			if (Icon)
+			{
+				Image->SetBrushFromTexture(Icon, true);
+			}
+			Image->SetDesiredSizeOverride(FVector2D(48.f, 48.f));
+		}
+		if (UTextBlock* Name = Cast<UTextBlock>(SlotWidget->GetWidgetFromName(TEXT("Name"))))
+		{
+			Name->SetText(Label);
+			StyleText(Name, 16, TEXT("Bold"), Cream);
+		}
+		if (UTextBlock* AmountText = Cast<UTextBlock>(SlotWidget->GetWidgetFromName(TEXT("Amount"))))
+		{
+			AmountText->SetText(FText::FromString(FString::Printf(TEXT("× %d"), Amount)));
+			AmountText->SetJustification(ETextJustify::Right);
+			StyleText(AmountText, 16, TEXT("Bold"), Lime);
+		}
+		if (UHorizontalBox* Row = Cast<UHorizontalBox>(SlotWidget->GetWidgetFromName(TEXT("HorizontalBox_310"))))
+		{
+			Row->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+		}
+	}
+
+	bool FrogIntroDone()
+	{
+		UClass* FrogClass = LoadClass<AActor>(nullptr, TEXT("/Game/RiseAboveIt/Mobs/FrogBoss/BP_FrogBoss_new.BP_FrogBoss_new_C"));
+		if (!FrogClass)
+		{
+			return false;
+		}
+		UWorld* World = nullptr;
+		if (GEngine)
+		{
+			for (const FWorldContext& Context : GEngine->GetWorldContexts())
+			{
+				if (Context.World() && (Context.WorldType == EWorldType::PIE || Context.WorldType == EWorldType::Game || Context.WorldType == EWorldType::Editor))
+				{
+					World = Context.World();
+					if (Context.WorldType == EWorldType::PIE || Context.WorldType == EWorldType::Game)
+					{
+						break;
+					}
+				}
+			}
+		}
+		AActor* Frog = World ? UGameplayStatics::GetActorOfClass(World, FrogClass) : nullptr;
+		if (!Frog)
+		{
+			return false;
+		}
+		if (FBoolProperty* Property = FindFProperty<FBoolProperty>(Frog->GetClass(), TEXT("bIntroDone")))
+		{
+			return Property->GetPropertyValue_InContainer(Frog);
+		}
+		return false;
+	}
+
+	bool ReadInventory(AActor* Character, TMap<FName, int32>& OutInventory)
+	{
+		OutInventory.Reset();
+		if (!Character)
+		{
+			return false;
+		}
+		FMapProperty* MapProperty = FindFProperty<FMapProperty>(Character->GetClass(), TEXT("InventoryMap"));
+		if (!MapProperty)
+		{
+			return false;
+		}
+		FScriptMapHelper Helper(MapProperty, MapProperty->ContainerPtrToValuePtr<void>(Character));
+		FNameProperty* KeyProperty = CastField<FNameProperty>(MapProperty->KeyProp);
+		FIntProperty* ValueProperty = CastField<FIntProperty>(MapProperty->ValueProp);
+		if (!KeyProperty || !ValueProperty)
+		{
+			return false;
+		}
+		for (int32 Index = 0; Index < Helper.GetMaxIndex(); ++Index)
+		{
+			if (!Helper.IsValidIndex(Index))
+			{
+				continue;
+			}
+			const FName Key = KeyProperty->GetPropertyValue(Helper.GetKeyPtr(Index));
+			const int32 Value = ValueProperty->GetPropertyValue(Helper.GetValuePtr(Index));
+			OutInventory.Add(Key, Value);
+		}
+		return true;
+	}
+
+	bool WriteInventoryValue(AActor* Character, FName Resource, int32 Value)
+	{
+		if (!Character)
+		{
+			return false;
+		}
+		FMapProperty* MapProperty = FindFProperty<FMapProperty>(Character->GetClass(), TEXT("InventoryMap"));
+		if (!MapProperty)
+		{
+			return false;
+		}
+		FScriptMapHelper Helper(MapProperty, MapProperty->ContainerPtrToValuePtr<void>(Character));
+		FNameProperty* KeyProperty = CastField<FNameProperty>(MapProperty->KeyProp);
+		FIntProperty* ValueProperty = CastField<FIntProperty>(MapProperty->ValueProp);
+		if (!KeyProperty || !ValueProperty)
+		{
+			return false;
+		}
+		for (int32 Index = 0; Index < Helper.GetMaxIndex(); ++Index)
+		{
+			if (!Helper.IsValidIndex(Index))
+			{
+				continue;
+			}
+			if (KeyProperty->GetPropertyValue(Helper.GetKeyPtr(Index)) == Resource)
+			{
+				ValueProperty->SetPropertyValue(Helper.GetValuePtr(Index), Value);
+				return true;
+			}
+		}
+		const int32 NewIndex = Helper.AddDefaultValue_Invalid_NeedsRehash();
+		KeyProperty->SetPropertyValue(Helper.GetKeyPtr(NewIndex), Resource);
+		ValueProperty->SetPropertyValue(Helper.GetValuePtr(NewIndex), Value);
+		Helper.Rehash();
+		return true;
+	}
+
+	void SetCostWidget(UUserWidget* Widget, int32 Amount, UTexture2D* Icon)
+	{
+		if (!Widget)
+		{
+			return;
+		}
+		if (FIntProperty* AmountProperty = FindFProperty<FIntProperty>(Widget->GetClass(), TEXT("ResAmount")))
+		{
+			AmountProperty->SetPropertyValue_InContainer(Widget, Amount);
+		}
+		if (FObjectProperty* IconProperty = FindFProperty<FObjectProperty>(Widget->GetClass(), TEXT("ResIcon")))
+		{
+			IconProperty->SetObjectPropertyValue_InContainer(Widget, Icon);
+		}
+	}
+}
+
+float URiseAboveItBalanceLibrary::GetWeaponDamage(FName Weapon, int32 Level)
+{
+	UDataTable* Table = LoadBalanceTable(WeaponTablePath);
+	if (!Table)
+	{
+		return 0.f;
+	}
+
+	const FName RowName(*FString::Printf(TEXT("%s_%d"), *Weapon.ToString(), Level));
+	if (const FWeaponLevelRow* Row = Table->FindRow<FWeaponLevelRow>(RowName, TEXT("GetWeaponDamage")))
+	{
+		return Row->Damage;
+	}
+	return 0.f;
+}
+
+int32 URiseAboveItBalanceLibrary::GetCraftCost(FName Recipe, FName Resource)
+{
+	if (const FCraftRecipeRow* Row = FindRecipe(Recipe))
+	{
+		return CostFromRow(*Row, Resource);
+	}
+	return 0;
+}
+
+int32 URiseAboveItBalanceLibrary::GetCraftChitin(FName Recipe)
+{
+	return GetCraftCost(Recipe, FName(TEXT("Chitin")));
+}
+
+int32 URiseAboveItBalanceLibrary::GetCraftNeedles(FName Recipe)
+{
+	return GetCraftCost(Recipe, FName(TEXT("MosquitoNeedle")));
+}
+
+bool URiseAboveItBalanceLibrary::CanAffordCraft(const TMap<FName, int32>& Inventory, FName Recipe)
+{
+	const FCraftRecipeRow* Row = FindRecipe(Recipe);
+	if (!Row)
+	{
+		return false;
+	}
+
+	for (const FName Resource : CraftResources)
+	{
+		const int32 Cost = CostFromRow(*Row, Resource);
+		if (Cost <= 0)
+		{
+			continue;
+		}
+		const int32* Have = Inventory.Find(Resource);
+		if (!Have || *Have < Cost)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+void URiseAboveItBalanceLibrary::SpendCraft(TMap<FName, int32>& Inventory, FName Recipe)
+{
+	const FCraftRecipeRow* Row = FindRecipe(Recipe);
+	if (!Row)
+	{
+		return;
+	}
+
+	for (const FName Resource : CraftResources)
+	{
+		const int32 Cost = CostFromRow(*Row, Resource);
+		if (Cost <= 0)
+		{
+			continue;
+		}
+		const int32 Have = Inventory.FindRef(Resource);
+		Inventory.Add(Resource, Have - Cost);
+	}
+}
+
+void URiseAboveItBalanceLibrary::ShowCraftCosts(UObject* WorldContextObject, UPanelWidget* Panel, FName Recipe)
+{
+	if (!Panel)
+	{
+		return;
+	}
+
+	Panel->ClearChildren();
+
+	const FCraftRecipeRow* Row = FindRecipe(Recipe);
+	if (!Row || !WorldContextObject)
+	{
+		return;
+	}
+
+	UClass* CostClass = LoadClass<UUserWidget>(nullptr, CostWidgetPath);
+	if (!CostClass)
+	{
+		return;
+	}
+
+	for (const FName Resource : CraftResources)
+	{
+		const int32 Cost = CostFromRow(*Row, Resource);
+		if (Cost <= 0)
+		{
+			continue;
+		}
+
+		UUserWidget* CostWidget = UWidgetBlueprintLibrary::Create(WorldContextObject, CostClass, nullptr);
+		if (!CostWidget)
+		{
+			continue;
+		}
+		SetCostWidget(CostWidget, Cost, LoadResourceIcon(Resource));
+		Panel->AddChild(CostWidget);
+	}
+}
+
+bool URiseAboveItBalanceLibrary::CanAffordCraftActor(AActor* Character, FName Recipe)
+{
+	TMap<FName, int32> Inventory;
+	if (!ReadInventory(Character, Inventory))
+	{
+		return false;
+	}
+	return CanAffordCraft(Inventory, Recipe);
+}
+
+void URiseAboveItBalanceLibrary::SpendCraftActor(AActor* Character, FName Recipe)
+{
+	TMap<FName, int32> Inventory;
+	if (!ReadInventory(Character, Inventory))
+	{
+		return;
+	}
+	SpendCraft(Inventory, Recipe);
+	for (const FName Resource : CraftResources)
+	{
+		const int32* Value = Inventory.Find(Resource);
+		if (Value)
+		{
+			WriteInventoryValue(Character, Resource, *Value);
+		}
+	}
+}
+
+void URiseAboveItBalanceLibrary::RefreshInventory(UObject* WorldContextObject)
+{
+	UUserWidget* InventoryWidget = FindInventoryWidget(WorldContextObject);
+	if (!InventoryWidget)
+	{
+		return;
+	}
+
+	StyleInventoryChrome(InventoryWidget);
+
+	UVerticalBox* List = Cast<UVerticalBox>(InventoryWidget->GetWidgetFromName(TEXT("VerticalBox_156")));
+	if (!List)
+	{
+		return;
+	}
+	List->ClearChildren();
+
+	APawn* Pawn = InventoryWidget->GetOwningPlayerPawn();
+	if (!Pawn)
+	{
+		Pawn = UGameplayStatics::GetPlayerPawn(WorldContextObject, 0);
+	}
+
+	TMap<FName, int32> Inventory;
+	ReadInventory(Pawn, Inventory);
+
+	UClass* SlotClass = LoadClass<UUserWidget>(nullptr, InventorySlotPath);
+	APlayerController* Owner = InventoryWidget->GetOwningPlayer();
+	if (!Owner)
+	{
+		Owner = UGameplayStatics::GetPlayerController(WorldContextObject, 0);
+	}
+
+	int32 Shown = 0;
+	TSet<FName> Drawn;
+	auto AddRow = [&](FName Id, int32 Amount)
+	{
+		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass)
+		{
+			return;
+		}
+		Drawn.Add(Id);
+		UUserWidget* SlotWidget = CreateWidget<UUserWidget>(Owner, SlotClass);
+		if (!SlotWidget)
+		{
+			return;
+		}
+		UTexture2D* Icon = LoadResourceIcon(Id);
+		const FText Label = InventoryLabel(Id);
+		SetNamedName(SlotWidget, TEXT("SlotItemName"), FName(*Label.ToString()));
+		SetNamedInt(SlotWidget, TEXT("SlotItemAmount"), Amount);
+		SetNamedObject(SlotWidget, TEXT("IconTexture"), Icon);
+		StyleInventorySlot(SlotWidget, Icon, Label, Amount);
+		List->AddChild(SlotWidget);
+		++Shown;
+	};
+
+	for (const FInventoryItemInfo& Item : InventoryItems)
+	{
+		AddRow(Item.Id, InventoryCount(Inventory, Item.Id));
+	}
+	for (const TPair<FName, int32>& Pair : Inventory)
+	{
+		AddRow(CanonicalResource(Pair.Key), Pair.Value);
+	}
+
+	if (Shown == 0 && InventoryWidget->WidgetTree)
+	{
+		UTextBlock* Empty = InventoryWidget->WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InventoryEmpty"));
+		if (Empty)
+		{
+			Empty->SetText(FText::FromString(TEXT("Пока пусто")));
+			Empty->SetJustification(ETextJustify::Center);
+			StyleText(Empty, 15, TEXT("Regular"), FLinearColor(0.557f, 0.553f, 0.518f, 1.f));
+			List->AddChild(Empty);
+		}
+	}
+
+	if (UTextBlock* Hint = Cast<UTextBlock>(InventoryWidget->GetWidgetFromName(TEXT("InventoryHint"))))
+	{
+		const bool bHasRatchet = InventoryCount(Inventory, FrogRatchetId) > 0;
+		Hint->SetText(FText::FromString(bHasRatchet
+			? TEXT("4 — взять трещотку, ЛКМ — призвать. Tab — закрыть")
+			: TEXT("Tab — закрыть")));
+	}
+}
+
+int32 URiseAboveItBalanceLibrary::HandleFrogSummonClick(AActor* Character)
+{
+	TMap<FName, int32> Inventory;
+	if (!ReadInventory(Character, Inventory))
+	{
+		return 0;
+	}
+
+	if (FrogIntroDone())
+	{
+		return 3;
+	}
+
+	if (InventoryCount(Inventory, FrogRatchetId) > 0)
+	{
+		return 4;
+	}
+
+	if (!CanAffordCraft(Inventory, FName(TEXT("FrogCraft"))))
+	{
+		return 0;
+	}
+
+	SpendCraft(Inventory, FName(TEXT("FrogCraft")));
+	for (const FName Resource : CraftResources)
+	{
+		const int32* Value = Inventory.Find(Resource);
+		if (Value)
+		{
+			WriteInventoryValue(Character, Resource, *Value);
+		}
+	}
+	WriteInventoryValue(Character, FrogRatchetId, 1);
+	RefreshInventory(Character);
+	return 1;
+}
