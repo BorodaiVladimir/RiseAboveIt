@@ -293,18 +293,32 @@ fs = [mb.bm.faces.new((A[k], A[(k + 1) % CS], B[(k + 1) % CS], B[k])) for A, B i
 fs += [mb.bm.faces.new((B[k], B[(k + 1) % CS], A[(k + 1) % CS], A[k])) for A, B in zip(IV, IV[1:]) for k in range(CS)]
 fs += [mb.bm.faces.new((OV[-1][k], OV[-1][(k + 1) % CS], IV[-1][(k + 1) % CS], IV[-1][k])) for k in range(CS)]   # кромка
 mb.register([v for r in OV + IV for v in r], fs, "can_alu", "root")
-# дно банки (закрытый конец)
-cap = [mb.bm.verts.new(p) for p in cring(S.CAN_R, S.CAN_X0 - 0.01)]
-mb.register(cap, [mb.bm.faces.new(list(reversed(cap)))], "trash_metal", "root")
+def solid_disc(center, normal, u, r, thick, sw, n=CS):
+    """Замкнутая тонкая пластина-диск: лицо по normal, спина и кромка. Одиночный плоский диск
+    при recalc_face_normals разворачивается как попало (так у банки «пропадало» дно снаружи)."""
+    normal = normal.normalized()
+    u = (u - normal * u.dot(normal)).normalized()
+    v = normal.cross(u)
+    front = [mb.bm.verts.new(center + (u * math.cos(2 * math.pi * k / n) + v * math.sin(2 * math.pi * k / n)) * r) for k in range(n)]
+    back = [mb.bm.verts.new(f.co - normal * thick) for f in front]
+    fs_ = [mb.bm.faces.new(front), mb.bm.faces.new(list(reversed(back)))]
+    fs_ += [mb.bm.faces.new((front[k], back[k], back[(k + 1) % n], front[(k + 1) % n])) for k in range(n)]
+    mb.register(front + back, fs_, sw, "root")
+    return [f.co.copy() for f in front] + [b.co.copy() for b in back]
+
+# дно банки (закрытый конец): пластина 15 см, наружу смотрит в −X, внутрь банки — в +X
+solid_disc(Vector((S.CAN_X0 - 0.01, CY, CZ)), Vector((-1, 0, 0)), Vector((0, 1, 0)), S.CAN_R + 0.02, 0.15, "trash_metal")
 for k in range(CS):
     k2 = (k + 1) % CS
     cols.append([outer[0][k], outer[0][k2], outer[-1][k], outer[-1][k2], inner[0][k], inner[0][k2], inner[-1][k], inner[-1][k2]])
 cols.append(cring(S.CAN_R, S.CAN_X0 - 0.01) + cring(S.CAN_R, S.CAN_X0 + 0.2))
-# отогнутая крышка на «петле» сверху открытого конца
-lid_c = Vector((S.CAN_X1 + 2.2, CY, CZ + S.CAN_R + 1.9))
-lid = [mb.bm.verts.new(lid_c + Matrix.Rotation(-0.9, 3, "Y") @ Vector((0, math.cos(a) * S.CAN_R, math.sin(a) * S.CAN_R)))
-       for a in (2 * math.pi * k / CS for k in range(CS))]
-mb.register(lid, [mb.bm.faces.new(lid)], "can_alu", "root", TWO_SIDED)
+# вскрытая крышка: держится на «петле» у верхней кромки проёма и отогнута вверх-наружу (35° от вертикали),
+# целиком выше проёма — выход из банки ничем не закрыт
+LID_TILT = math.radians(35)
+hinge = Vector((S.CAN_X1 + 0.05, CY, CZ + S.CAN_R + 0.1))
+up_out = Vector((math.sin(LID_TILT), 0, math.cos(LID_TILT)))         # от петли вдоль крышки
+lid_n = Vector((math.cos(LID_TILT), 0, -math.sin(LID_TILT)))         # лицо крышки смотрит наружу от банки
+solid_disc(hinge + up_out * (S.CAN_R + 0.05), lid_n, Vector((0, 1, 0)), S.CAN_R, 0.06, "can_alu")
 # этикетка — полоса на боку
 lab = [cring(S.CAN_R + 0.14, x) for x in (S.CAN_X0 + 2.5, S.CAN_X1 - 2.0)]
 LV = [[mb.bm.verts.new(p) for p in r[2:13]] for r in lab]
