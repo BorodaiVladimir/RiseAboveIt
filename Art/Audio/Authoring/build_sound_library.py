@@ -131,6 +131,26 @@ render(O("80-cc0-creture-sfx-2", "attack_04*") or O("80-cc0-creture-sfx-2", "att
 render(O("80-cc0-creature-sfx", "grunt_02*") or O("80-cc0-creature-sfx", "grunt*"), E("Enemies", "Lizard", "S_Lizard_Hurt_01.wav"))
 render(O("80-cc0-creature-sfx", "monster_02*") or O("80-cc0-creature-sfx", "monster*"), E("Enemies", "Lizard", "S_Lizard_Death_01.wav"), semis=-2)
 
+# Крыса-босс Канавы: голос — мышиный писк ниже по тону (крупный зверь), тяжёлые шаги с когтями, низкие взмахи
+mouse = O("mouse-imitation", "mouse-2.wav")
+render(mouse, E("Enemies", "RatBoss", "S_Rat_Squeak_01.wav"), semis=-5)
+render(mouse, E("Enemies", "RatBoss", "S_Rat_Squeal_01.wav"), semis=-3, gain_db=2)
+render(mouse, E("Enemies", "RatBoss", "S_Rat_Hurt_01.wav"), dur=.45, semis=-2, gain_db=1)
+render(O("80-cc0-creature-sfx", "scream_02*"), E("Enemies", "RatBoss", "S_Rat_Death_01.wav"), semis=-3)
+for i, f in enumerate(o_many("80-cc0-creture-sfx-2", "grunt_0", 9)[0:2]):
+    render(f, E("Enemies", "RatBoss", f"S_Rat_Snarl_{i+1:02d}.wav"), semis=2)
+render(O("80-cc0-creature-sfx", "nose*"), E("Enemies", "RatBoss", "S_Rat_Sniff_01.wav"), semis=3, gain_db=-4)
+render(O("80-cc0-creature-sfx", "eat_01*"), E("Enemies", "RatBoss", "S_Rat_Bite_01.wav"), semis=-3, gain_db=2)
+for i, f in enumerate(k_many("impact-sounds", "impactSoft_heavy", 4)):
+    render(f, E("Enemies", "RatBoss", f"S_Rat_Step_{i+1:02d}.wav"), semis=-4, gain_db=-3)
+for i, f in enumerate(k_many("impact-sounds", "footstep_concrete", 2)):
+    render(f, E("Enemies", "RatBoss", f"S_Rat_Claw_{i+1:02d}.wav"), semis=2, gain_db=-8)
+for i, (st, du) in enumerate(swishes[10:13]):
+    render(swish_src, E("Enemies", "RatBoss", f"S_Rat_Whoosh_{i+1:02d}.wav"), start=st, dur=du, semis=-7, gain_db=1)
+render(K("impact-sounds", "impactPunch_heavy_002*"), E("Enemies", "RatBoss", "S_Rat_Slam_01.wav"), semis=-6, gain_db=2)
+render(K("impact-sounds", "impactWood_heavy_000*"), E("Enemies", "RatBoss", "S_Rat_TailCrack_01.wav"), semis=3, gain_db=1)
+render(K("impact-sounds", "impactSoft_heavy_004*"), E("Enemies", "RatBoss", "S_Rat_BodyFall_01.wav"), semis=-8, gain_db=2)
+
 # ---------------- ОРУЖИЕ (руки)
 for i, (s, d) in enumerate(swishes[:6]):
     render(swish_src, E("Weapons", "Common", f"S_Swing_{i+1:02d}.wav"), start=s, dur=d, gain_db=-2)

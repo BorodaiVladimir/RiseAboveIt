@@ -1,0 +1,37 @@
+{
+ "errors": [],
+ "mesh": "/Game/RiseAboveIt/Mobs/RatBoss/SK_RatBoss.SK_RatBoss",
+ "skeleton": "/Game/RiseAboveIt/Mobs/RatBoss/SK_RatBoss_Skeleton.SK_RatBoss_Skeleton",
+ "size_cm": [
+  531,
+  1736,
+  506
+ ],
+ "physics": "SK_RatBoss_PhysicsAsset",
+ "clips": {
+  "Idle": 4.0,
+  "Run": 1.0,
+  "Intro": 2.5,
+  "Attack_Bite": 1.5,
+  "Attack_Swipe": 1.6,
+  "Attack_TailWhip": 1.8,
+  "Hit": 0.667,
+  "Death": 2.333
+ },
+ "waves": 20,
+ "sound_notifies": 30,
+ "markers": {
+  "Intro": [
+   "Squeal"
+  ],
+  "Attack_Bite": [
+   "Bite"
+  ],
+  "Attack_Swipe": [
+   "Swipe"
+  ],
+  "Attack_TailWhip": [
+   "TailWhip"
+  ]
+ }
+}

@@ -113,6 +113,7 @@ N = {
     "/Game/RiseAboveIt/DitchShopkeeper/A_DitchShopkeeper_Idle": [(1.2, "S_Shopkeeper_Idle_01", .4, 1.0), (3.12, "S_Shopkeeper_Idle_02", .35, 1.0)],
     "/Game/RiseAboveIt/DitchShopkeeper/A_DitchShopkeeper_Work": [(0.2, "S_Shopkeeper_Work_Write_01", .5, 1.0), (0.84, "S_Shopkeeper_Work_Page_01", .6, 1.0), (1.4, "S_Shopkeeper_Work_Write_02", .5, .97)],
     f"{RC}/A_RoachCrafter_Work": [(0.3, "S_Roach_Work_Scratch_01", .5, 1.0), (1.0, "S_Roach_Work_Click_01", .5, 1.0), (1.4, "S_Roach_Work_Scratch_02", .5, .95)],
+    # босс-крыса: метки звуков и маркеры ударов ставит Art/Mobs/RatBoss/Authoring/ue_ratboss.py (словарь SOUNDS)
 }
 # сборка и срывы на верстаке — копьё и арбалет, Земля и Канава (кадры: 36 прижатие, 40–80 скотч, 94 «поп»; срыв на 33/58/79)
 TAPE = [(1.40, "S_Craft_Tape_01"), (1.75, "S_Craft_Tape_02"), (2.10, "S_Craft_Tape_03"), (2.45, "S_Craft_Tape_04")]

@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "bones": 38,
+  "triangles": 4188,
+  "size_m": [
+    5.31,
+    17.36,
+    5.06
+  ],
+  "clips": {
+    "Idle": {
+      "frames": 120,
+      "seconds": 4.0,
+      "loop": true
+    },
+    "Run": {
+      "frames": 30,
+      "seconds": 1.0,
+      "loop": true
+    },
+    "Intro": {
+      "frames": 75,
+      "seconds": 2.5,
+      "loop": false
+    },
+    "Attack_Bite": {
+      "frames": 45,
+      "seconds": 1.5,
+      "loop": false
+    },
+    "Attack_Swipe": {
+      "frames": 48,
+      "seconds": 1.6,
+      "loop": false
+    },
+    "Attack_TailWhip": {
+      "frames": 54,
+      "seconds": 1.8,
+      "loop": false
+    },
+    "Hit": {
+      "frames": 20,
+      "seconds": 0.667,
+      "loop": false
+    },
+    "Death": {
+      "frames": 70,
+      "seconds": 2.333,
+      "loop": false
+    }
+  },
+  "markers": {
+    "Attack_Bite": [
+      [
+        "Bite",
+        14
+      ]
+    ],
+    "Attack_Swipe": [
+      [
+        "Swipe",
+        17
+      ]
+    ],
+    "Attack_TailWhip": [
+      [
+        "TailWhip",
+        12
+      ]
+    ],
+    "Intro": [
+      [
+        "Squeal",
+        22
+      ]
+    ]
+  },
+  "run_reference_speed_m_s": 6.32,
+  "floor_lift_needed_m": {
+    "Idle": 0.0,
+    "Run": 0.0,
+    "Intro": 0.0,
+    "Attack_Bite": 0.0,
+    "Attack_Swipe": 0.0,
+    "Attack_TailWhip": 0.0,
+    "Hit": 0.0,
+    "Death": -1.436
+  },
+  "root_motion": false
+}
