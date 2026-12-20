@@ -169,6 +169,16 @@ for i, f in enumerate(k_many("interface-sounds", "scratch", 3)):
     render(f, E("NPC", "RoachCrafter", f"S_Roach_Work_Scratch_{i+1:02d}.wav"), gain_db=-6)
 render(K("rpg-audio", "metalClick*"), E("NPC", "RoachCrafter", "S_Roach_Work_Click_01.wav"), semis=4, gain_db=-6)
 
+# ---------------- NPC: торговец Канавы (зелёный жук) — голос ниже таракана, работа — страницы и письмо
+for i, f in enumerate(o_many("80-cc0-creature-sfx", "cute", 10)[5:8]):
+    render(f, E("NPC", "DitchShopkeeper", f"S_Shopkeeper_Greet_{i+1:02d}.wav"), semis=-4)
+for i, f in enumerate(o_many("80-cc0-creature-sfx", "burble", 2)):
+    render(f, E("NPC", "DitchShopkeeper", f"S_Shopkeeper_Idle_{i+1:02d}.wav"), semis=-2, gain_db=-6)
+for i, f in enumerate(k_many("rpg-audio", "bookFlip", 3)):
+    render(f, E("NPC", "DitchShopkeeper", f"S_Shopkeeper_Work_Page_{i+1:02d}.wav"), gain_db=-6)
+for i, f in enumerate(k_many("interface-sounds", "scratch", 5)[3:5]):
+    render(f, E("NPC", "DitchShopkeeper", f"S_Shopkeeper_Work_Write_{i+1:02d}.wav"), semis=3, gain_db=-8)
+
 # ---------------- КРАФТ (сборка на верстаке, срывы, меню)
 render(swish_src, E("Craft", "S_Craft_PartFly_01.wav"), start=swishes[3][0] if len(swishes) > 3 else 0, dur=swishes[3][1] if len(swishes) > 3 else 0.4, semis=4, gain_db=-4)
 render(K("impact-sounds", "impactMetal_light_000*"), E("Craft", "S_Craft_PartPress_01.wav"))

@@ -109,6 +109,9 @@ N = {
     # таракан-мастер
     f"{RC}/A_RoachCrafter_Greet": [(0.25, "S_Roach_Greet_01", 1.0, 1.0), (1.0, "S_Roach_Greet_02", .7, 1.05)],
     f"{RC}/A_RoachCrafter_Idle": [(1.2, "S_Roach_Idle_01", .4, 1.0), (3.1, "S_Roach_Idle_02", .35, 1.05)],
+    "/Game/RiseAboveIt/DitchShopkeeper/A_DitchShopkeeper_Greet": [(0.24, "S_Shopkeeper_Greet_01", 1.0, 1.0), (1.0, "S_Shopkeeper_Greet_02", .7, 1.03)],
+    "/Game/RiseAboveIt/DitchShopkeeper/A_DitchShopkeeper_Idle": [(1.2, "S_Shopkeeper_Idle_01", .4, 1.0), (3.12, "S_Shopkeeper_Idle_02", .35, 1.0)],
+    "/Game/RiseAboveIt/DitchShopkeeper/A_DitchShopkeeper_Work": [(0.2, "S_Shopkeeper_Work_Write_01", .5, 1.0), (0.84, "S_Shopkeeper_Work_Page_01", .6, 1.0), (1.4, "S_Shopkeeper_Work_Write_02", .5, .97)],
     f"{RC}/A_RoachCrafter_Work": [(0.3, "S_Roach_Work_Scratch_01", .5, 1.0), (1.0, "S_Roach_Work_Click_01", .5, 1.0), (1.4, "S_Roach_Work_Scratch_02", .5, .95)],
 }
 # сборка и срывы на верстаке — копьё и арбалет, Земля и Канава (кадры: 36 прижатие, 40–80 скотч, 94 «поп»; срыв на 33/58/79)
