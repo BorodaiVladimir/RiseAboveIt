@@ -44,4 +44,7 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	static int32 HandleFrogSummonClick(AActor* Character);
+
+	UFUNCTION(BlueprintCallable, Category = "Balance")
+	static void DropMobLoot(AActor* Mob, FName MobId);
 };
