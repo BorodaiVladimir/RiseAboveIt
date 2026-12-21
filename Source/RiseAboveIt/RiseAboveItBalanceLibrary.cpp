@@ -7,7 +7,10 @@
 #include "Components/HorizontalBox.h"
 #include "Components/Image.h"
 #include "Components/PanelWidget.h"
+#include "Components/PrimitiveComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/SizeBox.h"
+#include "Components/StaticMeshComponent.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/Widget.h"
@@ -27,6 +30,7 @@ namespace
 {
 	const TCHAR* WeaponTablePath = TEXT("/Game/RiseAboveIt/Data/DT_WeaponLevels.DT_WeaponLevels");
 	const TCHAR* RecipeTablePath = TEXT("/Game/RiseAboveIt/Data/DT_CraftRecipes.DT_CraftRecipes");
+	const TCHAR* MobDropTablePath = TEXT("/Game/RiseAboveIt/Data/DT_MobDrops.DT_MobDrops");
 	const TCHAR* CostWidgetPath = TEXT("/Game/UI/WBP_ResourceCost.WBP_ResourceCost_C");
 	const TCHAR* InventorySlotPath = TEXT("/Game/UI/WBP_InventorySlot.WBP_InventorySlot_C");
 	const FName FrogRatchetId(TEXT("FrogRatchet"));
@@ -50,6 +54,15 @@ namespace
 		{ FName(TEXT("Hair")), TEXT("Волос"), TEXT("Hair") },
 		{ FName(TEXT("RazorShard")), TEXT("Осколок лезвия"), TEXT("RazorShard") },
 		{ FName(TEXT("Tape")), TEXT("Скотч"), TEXT("Tape") },
+		{ FName(TEXT("SnakeFang")), TEXT("Клык змеи"), TEXT("SnakeFang") },
+		{ FName(TEXT("SnakeSkin")), TEXT("Сброшенная шкура"), TEXT("SnakeSkin") },
+		{ FName(TEXT("LizardPlate")), TEXT("Костяная бляшка"), TEXT("LizardPlate") },
+		{ FName(TEXT("ToadGland")), TEXT("Ядовитая железа"), TEXT("ToadGland") },
+		{ FName(TEXT("FrogWeb")), TEXT("Перепонка с лапы"), TEXT("FrogWeb") },
+		{ FName(TEXT("Spring")), TEXT("Пружина из ручки"), TEXT("Spring") },
+		{ FName(TEXT("CircuitBoard")), TEXT("Обломок платы"), TEXT("CircuitBoard") },
+		{ FName(TEXT("CoinBattery")), TEXT("Батарейка-таблетка"), TEXT("CoinBattery") },
+		{ FName(TEXT("LED")), TEXT("Светодиод"), TEXT("LED") },
 		{ FName(TEXT("FrogRatchet")), TEXT("Трещотка"), TEXT("FrogRatchet") },
 	};
 
@@ -65,6 +78,15 @@ namespace
 		FName(TEXT("Hair")),
 		FName(TEXT("RazorShard")),
 		FName(TEXT("Tape")),
+		FName(TEXT("SnakeFang")),
+		FName(TEXT("SnakeSkin")),
+		FName(TEXT("LizardPlate")),
+		FName(TEXT("ToadGland")),
+		FName(TEXT("FrogWeb")),
+		FName(TEXT("Spring")),
+		FName(TEXT("CircuitBoard")),
+		FName(TEXT("CoinBattery")),
+		FName(TEXT("LED")),
 	};
 
 	UDataTable* LoadBalanceTable(const TCHAR* Path)
@@ -88,7 +110,105 @@ namespace
 		{
 			return FName(TEXT("Chitin"));
 		}
+		if (Resource == FName(TEXT("Mosquito")))
+		{
+			return FName(TEXT("MosquitoNeedle"));
+		}
 		return Resource;
+	}
+
+	const TCHAR* LootClassPath(FName Item)
+	{
+		const FName Key = CanonicalResource(Item);
+		if (Key == FName(TEXT("MosquitoNeedle"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Mosquito.BP_Loot_Mosquito_C");
+		if (Key == FName(TEXT("Chitin"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Chitin.BP_Loot_Chitin_C");
+		if (Key == FName(TEXT("Bandage"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Bandage.BP_Loot_Bandage_C");
+		if (Key == FName(TEXT("BearingBall"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_BearingBall.BP_Loot_BearingBall_C");
+		if (Key == FName(TEXT("Capacitor"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Capacitor.BP_Loot_Capacitor_C");
+		if (Key == FName(TEXT("CopperWire"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_CopperWire.BP_Loot_CopperWire_C");
+		if (Key == FName(TEXT("Gear"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Gear.BP_Loot_Gear_C");
+		if (Key == FName(TEXT("GlassBead"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_GlassBead.BP_Loot_GlassBead_C");
+		if (Key == FName(TEXT("Hair"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Hair.BP_Loot_Hair_C");
+		if (Key == FName(TEXT("RazorShard"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_RazorShard.BP_Loot_RazorShard_C");
+		if (Key == FName(TEXT("Tape"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Tape.BP_Loot_Tape_C");
+		if (Key == FName(TEXT("SnakeFang"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_SnakeFang.BP_Loot_SnakeFang_C");
+		if (Key == FName(TEXT("SnakeSkin"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_SnakeSkin.BP_Loot_SnakeSkin_C");
+		if (Key == FName(TEXT("LizardPlate"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_LizardPlate.BP_Loot_LizardPlate_C");
+		if (Key == FName(TEXT("ToadGland"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_ToadGland.BP_Loot_ToadGland_C");
+		if (Key == FName(TEXT("FrogWeb"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_FrogWeb.BP_Loot_FrogWeb_C");
+		if (Key == FName(TEXT("Spring"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_Spring.BP_Loot_Spring_C");
+		if (Key == FName(TEXT("CircuitBoard"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_CircuitBoard.BP_Loot_CircuitBoard_C");
+		if (Key == FName(TEXT("CoinBattery"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_CoinBattery.BP_Loot_CoinBattery_C");
+		if (Key == FName(TEXT("LED"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_LED.BP_Loot_LED_C");
+		return nullptr;
+	}
+
+	bool RollDropChance(float Chance)
+	{
+		if (Chance <= 0.f)
+		{
+			return false;
+		}
+		if (Chance >= 100.f)
+		{
+			return true;
+		}
+		return FMath::FRandRange(0.f, 100.f) < Chance;
+	}
+
+	void SpawnDropLoot(AActor* Mob, FName Item, int32 Count, int32 SpreadIndex)
+	{
+		const TCHAR* ClassPath = LootClassPath(Item);
+		UWorld* World = Mob ? Mob->GetWorld() : nullptr;
+		if (!ClassPath || !World || Count <= 0)
+		{
+			return;
+		}
+
+		UClass* LootClass = LoadClass<AActor>(nullptr, ClassPath);
+		if (!LootClass)
+		{
+			return;
+		}
+
+		FVector Location = Mob->GetActorLocation();
+		if (USkeletalMeshComponent* Mesh = Mob->FindComponentByClass<USkeletalMeshComponent>())
+		{
+			Location = Mesh->GetComponentLocation();
+		}
+		if (SpreadIndex > 0)
+		{
+			const float Angle = SpreadIndex * 1.256637f;
+			Location.X += FMath::Cos(Angle) * 45.f;
+			Location.Y += FMath::Sin(Angle) * 45.f;
+			Location.Z += 12.f;
+		}
+
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		AActor* Loot = World->SpawnActor<AActor>(LootClass, Location, FRotator::ZeroRotator, Params);
+		if (!Loot)
+		{
+			return;
+		}
+
+		const FName ItemId = CanonicalResource(Item);
+		if (FNameProperty* NameProperty = FindFProperty<FNameProperty>(Loot->GetClass(), TEXT("ItemName")))
+		{
+			NameProperty->SetPropertyValue_InContainer(Loot, ItemId);
+		}
+		if (FIntProperty* CountProperty = FindFProperty<FIntProperty>(Loot->GetClass(), TEXT("ItemCount")))
+		{
+			CountProperty->SetPropertyValue_InContainer(Loot, Count);
+		}
+		if (UStaticMeshComponent* Mesh = Loot->FindComponentByClass<UStaticMeshComponent>())
+		{
+			Mesh->AddImpulse(FVector(100.f, 100.f, 200.f));
+		}
+		else if (UPrimitiveComponent* Primitive = Loot->FindComponentByClass<UPrimitiveComponent>())
+		{
+			Primitive->AddImpulse(FVector(100.f, 100.f, 200.f));
+		}
 	}
 
 	int32 CostFromRow(const FCraftRecipeRow& Row, FName Resource)
@@ -105,6 +225,15 @@ namespace
 		if (Key == FName(TEXT("Hair"))) return Row.Hair;
 		if (Key == FName(TEXT("RazorShard"))) return Row.RazorShard;
 		if (Key == FName(TEXT("Tape"))) return Row.Tape;
+		if (Key == FName(TEXT("SnakeFang"))) return Row.SnakeFang;
+		if (Key == FName(TEXT("SnakeSkin"))) return Row.SnakeSkin;
+		if (Key == FName(TEXT("LizardPlate"))) return Row.LizardPlate;
+		if (Key == FName(TEXT("ToadGland"))) return Row.ToadGland;
+		if (Key == FName(TEXT("FrogWeb"))) return Row.FrogWeb;
+		if (Key == FName(TEXT("Spring"))) return Row.Spring;
+		if (Key == FName(TEXT("CircuitBoard"))) return Row.CircuitBoard;
+		if (Key == FName(TEXT("CoinBattery"))) return Row.CoinBattery;
+		if (Key == FName(TEXT("LED"))) return Row.LED;
 		return 0;
 	}
 
@@ -615,7 +744,7 @@ void URiseAboveItBalanceLibrary::RefreshInventory(UObject* WorldContextObject)
 	TSet<FName> Drawn;
 	auto AddRow = [&](FName Id, int32 Amount)
 	{
-		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass)
+		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass || Id == FrogRatchetId)
 		{
 			return;
 		}
@@ -700,4 +829,35 @@ int32 URiseAboveItBalanceLibrary::HandleFrogSummonClick(AActor* Character)
 	WriteInventoryValue(Character, FrogRatchetId, 1);
 	RefreshInventory(Character);
 	return 1;
+}
+
+void URiseAboveItBalanceLibrary::DropMobLoot(AActor* Mob, FName MobId)
+{
+	if (!Mob || MobId.IsNone())
+	{
+		return;
+	}
+
+	UDataTable* Table = LoadBalanceTable(MobDropTablePath);
+	if (!Table)
+	{
+		return;
+	}
+
+	TArray<FMobDropRow*> Rows;
+	Table->GetAllRows<FMobDropRow>(TEXT("DropMobLoot"), Rows);
+	int32 SpreadIndex = 0;
+	for (const FMobDropRow* Row : Rows)
+	{
+		if (!Row || Row->Mob != MobId || Row->Item.IsNone())
+		{
+			continue;
+		}
+		if (!RollDropChance(Row->Chance))
+		{
+			continue;
+		}
+		SpawnDropLoot(Mob, Row->Item, Row->Count, SpreadIndex);
+		++SpreadIndex;
+	}
 }

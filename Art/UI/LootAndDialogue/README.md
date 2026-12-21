@@ -24,3 +24,10 @@
 Виджеты, игровые таблицы и логика выпадения не менялись. Расположение портрета и размер иконок в настоящем интерфейсе ещё предстоит проверить в сцене.
 
 Исходные PNG находятся в `Art/UI/LootAndDialogue/PNG`, готовые UE-текстуры в `Content/RiseAboveIt/UI`. Карта соответствия файлам и блюпринтам: `manifest.json`. Отчёты рядом подтверждают покрытие лута, прозрачность и импорт/повторную загрузку текстур.
+
+## 21.12: лут «Канавы», детали и торговец Канавы
+
+- **Иконки.** Добавлены 9 иконок в тех же папках и размерах (512/256/128 и `Tintable512`): SnakeFang, SnakeSkin, LizardPlate, ToadGland, FrogWeb, Spring, CircuitBoard, CoinBattery, LED. В UE импортированы 512 px и силуэты: `Content/UI/Images/Icons/Loot` и `.../Silhouettes`.
+- **Торговец Канавы.** Портрет в двух вариантах, как у таракана: `PNG/Dialogue/T_UI_DitchShopkeeper_Bust.png` (1024×1024) и `T_UI_DitchShopkeeper_Full.png` (1024×1536). В UE: `Content/UI/Images/Dialogue`.
+- **Превью:** `Preview/Ditch_Loot_And_Shopkeeper.png`.
+- **Скрипт.** `Tools/render_ui.py`: режимы `loot [имена]` и `shopkeeper`.

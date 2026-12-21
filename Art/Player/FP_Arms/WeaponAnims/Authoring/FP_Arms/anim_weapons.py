@@ -313,9 +313,12 @@ def crossbow_fire():
 
 BOLT_N = (-0.4,)                 # ладонь вниз и чуть вправо (подбор по запястью: −0.4 лучше +0.4)
 
-def crossbow_reload():
-    """Арбалет к себе и вверх, правая тянет тетиву на спуск, уходит вниз за болтом и кладёт его в желоб."""
+def crossbow_reload(name="A_FP_Crossbow_Reload", hold=None, curl=0.45, press=0.0):
+    """Арбалет к себе и вверх, правая тянет тетиву на спуск, уходит вниз за болтом и кладёт его в желоб.
+    Клык змеи (crossbow_reload_fang): та же траектория кости xb_bolt (оружейные Reload_L* подходят как есть),
+    но хват за толстый корень у десны, кулак плотнее и в конце клык вдавливается в желоб (press, м)."""
     C = combat
+    hold = C.BOLT_HOLD if hold is None else hold
     up = [(0, 0.0), (7, 1.0), (C.R_SEAT, 1.0), (C.R_BACK, 0.0), (C.RELOAD_LEN, 0.0)]          # доля «подтянут к себе»
 
     def string_hold(f):          # пальцы крючком за середину тетивы, ладонь вниз
@@ -324,11 +327,14 @@ def crossbow_reload():
 
     def bolt_hold(f):            # болт щепотью: пальцы вдоль болта к острию, ладонь вниз — кисть толкает его в желоб
         p, d = C.bolt_hold_point(max(f, C.R_PICK))
+        p = p + d * (hold - C.BOLT_HOLD)
+        if press and C.R_ABOVE <= f <= C.R_SEAT + 2:      # дожим: кисть давит клык вниз-вперёд в желоб
+            p = p + Vector((0, -0.4, -1)).normalized() * press * math.sin(pi * (f - C.R_ABOVE) / (C.R_SEAT + 2 - C.R_ABOVE))
         n = Vector((BOLT_N[0], 0, -1))                # ладонь вниз и чуть влево: кисть сверху-справа над бортом
         n = (n - d * n.dot(d)).normalized()
         a = AX["r"]
         sgn = 1 if a["t"].dot(a["f"].cross(a["n"])) > 0 else -1
-        return Hold(p * XB_K, d.cross(n) * sgn, n, 0.45)        # ось хвата поперёк болта → пальцы (f) вдоль него
+        return Hold(p * XB_K, d.cross(n) * sgn, n, curl)        # ось хвата поперёк болта → пальцы (f) вдоль него
 
     open_r = xb_right(0.5)
     open_r.th, open_r.palm = 0.6, 0.075              # кисть сначала отходит от рукояти, большой палец разжимается потом
@@ -342,7 +348,7 @@ def crossbow_reload():
             (C.R_SEAT + 2, lambda f: blend(bolt_hold(C.R_SEAT), Hold((wp.XB_BOLT + Vector((-0.1, -0.3, 0.08))) * XB_K, (0, -1, 0), (0, 0, -1), 0.4), 1.0)),   # рука от болта вправо-вверх, мимо прицела
             (C.R_SEAT + 4, Hold(Vector((-0.17, 0.02, -0.02)) * XB_K, (0, -1, 0), (1, 0, 0), 0.4)),   # к рукояти снаружи, мимо борта
             (C.R_BACK, xb_right())]
-    k = rigkit.Keyer(arm, "A_FP_Crossbow_Reload")
+    k = rigkit.Keyer(arm, name)
     for f in range(C.RELOAD_LEN + 1):
         (f0, a0), (f1, a1) = next((p, q) for p, q in zip(up, up[1:]) if p[0] <= f <= q[0])
         u = a0 + (a1 - a0) * ease((f - f0) / (f1 - f0))
@@ -353,11 +359,14 @@ def crossbow_reload():
                        {"l": XB_CLAV["l"], "r": (0.0, XB_CLAV["r"][1] - 0.1 * u, 0.02 * u)}))
     # правая свободна, пока переходит: от тетивы к болту и от болта к рукояти — там запястье держим в норме
     free_r = set(range(C.R_COCKED + 1, C.R_PICK)) | set(range(C.R_SEAT + 1, C.R_BACK))
-    export("A_FP_Crossbow_Reload", C.RELOAD_LEN, markers=[("BoltIn", C.R_SEAT)], clamp={"r": free_r, "l": set()})
+    export(name, C.RELOAD_LEN, markers=[("BoltIn", C.R_SEAT)], clamp={"r": free_r, "l": set()})
+
+def crossbow_reload_fang():
+    crossbow_reload("A_FP_Crossbow_Reload_Fang", hold=0.11, curl=0.62, press=0.025)
 
 ONLY = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []     # для отладки: -- spear_idle ...
 for fn in (spear_idle, spear_equip, spear_unequip, spear_thrust, spear_swing,
-           crossbow_idle, crossbow_equip, crossbow_unequip, crossbow_fire, crossbow_reload):
+           crossbow_idle, crossbow_equip, crossbow_unequip, crossbow_fire, crossbow_reload, crossbow_reload_fang):
     if not ONLY or fn.__name__ in ONLY:
         fn()
 

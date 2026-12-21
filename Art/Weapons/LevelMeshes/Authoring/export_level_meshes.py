@@ -25,11 +25,15 @@ JOBS = [  # (исходник .blend, меш, папка выгрузки, им�
     ("Crossbow/Crossbow_Assembly.blend", "SK_Crossbow", "Crossbow", "SK_Crossbow", "base"),
     ("Sewer/Spear/Spear_Sewer.blend", "SK_Spear_Sewer", "Sewer/Spear", "SK_Spear_Sewer", "sewer"),
     ("Sewer/Crossbow/Crossbow_Sewer.blend", "SK_Crossbow_Sewer", "Sewer/Crossbow", "SK_Crossbow_Sewer", "sewer"),
+    ("Basement/Spear/Spear_Basement.blend", "SK_Spear_Basement", "Basement/Spear", "SK_Spear_Basement", "sewer"),
+    ("Basement/Crossbow/Crossbow_Basement.blend", "SK_Crossbow_Basement", "Basement/Crossbow", "SK_Crossbow_Basement", "sewer"),
 ]
+ONLY = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []     # -- SK_Spear_Sewer ... — только эти
+JOBS = [j for j in JOBS if not ONLY or j[3] in ONLY]
 report = {}
 
 def hidden_bones(arm, weapon, level):
-    arm.animation_data.action = bpy.data.actions[f"A_{weapon}_Level{level}"]
+    arm.animation_data.action = bpy.data.actions[f"A_{weapon}_Level{level}"]  # weapon = префикс действий (Spear / Spear_Sewer)
     bpy.context.scene.frame_set(0)
     bpy.context.view_layer.update()
     return {pb.name for pb in arm.pose.bones if pb.matrix.to_scale().length < 0.05}
@@ -50,13 +54,14 @@ def export_fbx(arm, obj, path, how):
 for blend, mesh, folder, name, how in JOBS:
     weapon = name.split("_")[1]
     bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, blend))
+    act = name[3:] if f"A_{name[3:]}_Level0" in bpy.data.actions else weapon     # наборы локаций: A_Spear_Sewer_*
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     src_obj = bpy.data.objects[mesh]
-    hide = {L: hidden_bones(arm, weapon, L) for L in range(4)}      # имена до префикса
+    hide = {L: hidden_bones(arm, act, L) for L in range(4)}      # имена до префикса
     ns["prefix_bones"](arm, wp.BONE_PREFIX[weapon])
     ns["scale_rig"](arm, src_obj, wp.WEAPON_SCALE[weapon])
     pre = wp.BONE_PREFIX[weapon]
-    arm.animation_data.action = bpy.data.actions[f"A_{weapon}_Level0"]
+    arm.animation_data.action = bpy.data.actions[f"A_{act}_Level0"]
     bpy.context.scene.frame_set(0)
     report[name] = {}
     for L in range(4):
@@ -80,7 +85,7 @@ for blend, mesh, folder, name, how in JOBS:
         path = os.path.join(HERE, folder, f"{name}_L{L}.fbx")
         # поза выгрузки = поза этого уровня: в FBX кости оставшихся деталей должны быть со scale 1,
         # иначе (как у SK_<W>, выгруженного в Level0) детали в исходной позе меша сжаты в точку
-        arm.animation_data.action = bpy.data.actions[f"A_{weapon}_Level{L}"]
+        arm.animation_data.action = bpy.data.actions[f"A_{act}_Level{L}"]
         bpy.context.scene.frame_set(0)
         export_fbx(arm, obj, path, how)
         tris = sum(len(p.vertices) - 2 for p in obj.data.polygons)
@@ -91,5 +96,7 @@ for blend, mesh, folder, name, how in JOBS:
     report[name]["bones"] = len(arm.data.bones)
 
 out = os.path.join(HERE, "level_meshes_report.json")
+if ONLY and os.path.exists(out):                                   # частичный прогон — дописать к прежнему отчёту
+    report = {**json.load(open(out, encoding="utf-8")), **report}
 json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("LEVELS " + json.dumps({k: {l: v[l]["tris"] for l in ("L0", "L1", "L2", "L3")} for k, v in report.items()}))

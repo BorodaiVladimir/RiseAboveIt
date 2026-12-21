@@ -94,6 +94,30 @@ def bolt(mb, back, length, r, bone="root"):
         for s in (1, -1):
             wk.spike(mb, p, p + Vector((s * r * 1.8, r * 3.2, r * 0.6)), r * 0.35, "grass_dry", bone, sides=3)
 
+FANG_LEN = 0.6          # клык змеи как болт: короче болта (0.72), толще у корня, остриё вперёд (−Y)
+
+def fang(mb, back, length=FANG_LEN, r=0.04, bone="root", curve=0.22, gum=True):
+    """Клык змеи: толстый у корня костяной конус от back вдоль −Y, загнут вниз крючком.
+    У корня — обрывок розовой десны, на передней стороне короткая тёмная бороздка ядовитого канала."""
+    b = Vector(back)
+    n = 9
+    pts, radii = [], []
+    for i in range(n):
+        t = i / (n - 1)
+        pts.append(b + Vector((0, -length * t, -curve * length * t ** 2.2)))
+        radii.append(r * (1 - t) ** 0.75)
+    radii[-1] = 0.0
+    mb.tube(pts, radii, 8, "bandage", bone)
+    for i in (2, 3, 4):                                   # бороздка канала — короткая, в средней трети
+        p0, p1 = pts[i], pts[i + 1]
+        d = (p1 - p0).normalized()
+        up = Vector((0, 0, 1)) - d * d.z
+        mb.box(p0 + up.normalized() * radii[i] * 0.93, d, up, (p1 - p0).length * 0.95,
+               radii[i] * 0.22, radii[i] * 0.1, sw="mud", bone=bone)
+    if gum:
+        mb.tube([b + Vector((0, 0.04, 0.002)), b + Vector((0, 0.005, 0)), b + Vector((0, -0.03, -0.002))],
+                [r * 0.7, r * 1.3, r * 1.12], 8, "frog_tongue", bone)
+
 def crossbow_base(mb):
     wk.shell(mb, 0.42, -0.56, 0.065, 1.95, 0.016, "plastic_yellow", "root", z=-0.035, seed=6, inner_sw="coat")
     mb.box(Y(0.36, 0, -0.01), (0, 0.6, -0.4), (1, 0, 0), 0.34, 0.032, 0.03, 0.04, 0.06, sw="doll_blue",

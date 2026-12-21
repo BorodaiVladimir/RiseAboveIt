@@ -18,6 +18,8 @@ Content/RiseAboveIt/Weapons/
       SK_Spear_Sewer               все детали сразу (для верстака), SK_Spear_Sewer_PhysicsAsset
       Animations/Weapon/           A_Spear_Sewer_Level0..3, UpgN_Assemble, UpgN_Crash1..3
     Crossbow/                      то же; в Animations/Weapon/ ещё Fire_L0..3 и Reload_L0..3
+  Basement/                        оружие третьей локации (Подвал), раскладка та же: SK_<W>_Basement(_L0..L3),
+                                   SK_<W>_Basement_PhysicsAsset, Animations/Weapon/A_<W>_Basement_*
     Fists/                         улучшения кулаков: SK_FP_Fists_Sewer_Upg1..3
     Materials/                     M_Palette_Sewer, T_Palette_Sewer — своя палитра второй локации
 ```
@@ -50,3 +52,12 @@ Content/RiseAboveIt/Weapons/
 ## Что поменялось 20.12
 
 - У оружия второй локации, как у Земли, появилась своя физика: `Sewer/Spear/SK_Spear_Sewer_PhysicsAsset` и `Sewer/Crossbow/SK_Crossbow_Sewer_PhysicsAsset`. Это копии физики земного оружия, скелет у них общий. Они назначены на `SK_*_Sewer` и все `SK_*_Sewer_L0..L3`. Проверено в UE 5.8. Блюпринты и анимации не менялись.
+
+## Что поменялось 21.12: крафт из лута своей локации
+
+Лут разделён по локациям: Земля — мусор (шестерёнки, бритва, бусина, волос...), Канава — пружины и медь, Подвал — электроника. Детали улучшений на верстаке теперь собраны из лута своей локации, анимации сборки пересчитаны под новые детали (тайминги и звуки прежние).
+
+- **Канава** (`Sewer/`): копьё — гарда-пружина в медном кольце (Spring + CopperPipe), второе остриё из медной трубки (CopperPipe), противовес-заглушка на пружине (Spring); арбалет — прицел из медной трубки (CopperPipe + GlassBead), барабан на заводной спирали (ClockSpring), вторые плечи-рессора (LeafSpring). `SK_*_Sewer`, `_L0..L3` и все 40 `A_*_Sewer_*` переимпортированы на месте, ссылки в `BP_DitchShopkeeper` и `WB_Weapon_*_Sewer` целы.
+- **Подвал** (`Basement/`, новое): копьё «Обрыв» — древко из сетевого кабеля, клинок — сегмент канцелярского ножа; улучшения: гарда из платы (CircuitBoard), второй сегмент ножа с конденсатором (ElectroCap), противовес из батареек-таблеток (CoinBattery). Арбалет «Пульт» — ложе из пульта ДУ, плечи из полос корпуса ПК, тетива — медная жила, болт-гвоздик; улучшения: прицел-светодиод (LED), барабан на моторчике (DCMotor), вторые плечи из платы (CircuitBoard). Материал — общий `M_Palette_Toon`. 40 анимаций, звуки сборки скопированы с земных.
+- Исходники: `Art/Weapons/Sewer/Authoring/sewer_parts.py`, `Art/Weapons/Basement/Authoring/basement_parts.py`; сборка `build_assembly.py -- --set Sewer|Basement`, уровни `Authoring/export_level_meshes.py`, импорт `ue_import_location_weapons.py`.
+- Для Данилы: торговцу Подвала (его пока нет) — проигрывать `A_<W>_Basement_UpgN_Assemble/Crash1..3` на `SK_<W>_Basement`, как у таракана и торговца Канавы; в игре — `WB_Weapon_*_Basement` по образцу `_Sewer` с мешами `SK_*_Basement_L0..L3`. Руки общие с Землёй.
