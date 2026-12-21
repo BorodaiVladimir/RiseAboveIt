@@ -50,6 +50,15 @@ namespace
 		{ FName(TEXT("Hair")), TEXT("Волос"), TEXT("Hair") },
 		{ FName(TEXT("RazorShard")), TEXT("Осколок лезвия"), TEXT("RazorShard") },
 		{ FName(TEXT("Tape")), TEXT("Скотч"), TEXT("Tape") },
+		{ FName(TEXT("SnakeFang")), TEXT("Клык змеи"), TEXT("SnakeFang") },
+		{ FName(TEXT("SnakeSkin")), TEXT("Сброшенная шкура"), TEXT("SnakeSkin") },
+		{ FName(TEXT("LizardPlate")), TEXT("Костяная бляшка"), TEXT("LizardPlate") },
+		{ FName(TEXT("ToadGland")), TEXT("Ядовитая железа"), TEXT("ToadGland") },
+		{ FName(TEXT("FrogWeb")), TEXT("Перепонка с лапы"), TEXT("FrogWeb") },
+		{ FName(TEXT("Spring")), TEXT("Пружина из ручки"), TEXT("Spring") },
+		{ FName(TEXT("CircuitBoard")), TEXT("Обломок платы"), TEXT("CircuitBoard") },
+		{ FName(TEXT("CoinBattery")), TEXT("Батарейка-таблетка"), TEXT("CoinBattery") },
+		{ FName(TEXT("LED")), TEXT("Светодиод"), TEXT("LED") },
 		{ FName(TEXT("FrogRatchet")), TEXT("Трещотка"), TEXT("FrogRatchet") },
 	};
 
@@ -615,7 +624,7 @@ void URiseAboveItBalanceLibrary::RefreshInventory(UObject* WorldContextObject)
 	TSet<FName> Drawn;
 	auto AddRow = [&](FName Id, int32 Amount)
 	{
-		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass)
+		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass || Id == FrogRatchetId)
 		{
 			return;
 		}
