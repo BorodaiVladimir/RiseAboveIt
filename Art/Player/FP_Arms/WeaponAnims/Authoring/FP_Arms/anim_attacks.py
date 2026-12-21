@@ -179,20 +179,24 @@ def spear_swing():
     export("A_FP_Spear_Swing", 24, markers=[("Hit", HIT)])
 
 # ---------------------------------------------------------------- арбалет: выстрел
-def crossbow_fire():
-    """Спуск на кадре 1: резкая отдача в плечо (арбалет назад и носом вверх, корпус откидывает), дрожь и возврат к 16."""
-    k = rigkit.Keyer(arm, "A_FP_Crossbow_Fire")
+def crossbow_fire(name="A_FP_Crossbow_Fire", heavy=1.0):
+    """Спуск на кадре 1: резкая отдача в плечо (арбалет назад и носом вверх, корпус откидывает), дрожь и возврат к 16.
+    heavy > 1 — тяжёлый снаряд (клык змеи): отдача сильнее, дрожь дольше."""
+    k = rigkit.Keyer(arm, name)
     for f in range(combat.FIRE_LEN + 1):
         u = max(0, f - combat.FIRE_RELEASE)
-        kick = (1 - math.exp(-u * 2.4)) * math.exp(-u / 3.0) * 1.7 if f >= combat.FIRE_RELEASE else 0.0
-        jitter = 0.5 * math.sin(u * 3.1) * math.exp(-u / 2.0) if u else 0.0
+        kick = heavy * (1 - math.exp(-u * 2.4)) * math.exp(-u / (3.0 * heavy)) * 1.7 if f >= combat.FIRE_RELEASE else 0.0
+        jitter = heavy * 0.5 * math.sin(u * 3.1) * math.exp(-u / (2.0 * heavy)) if u else 0.0
         Wm = (Matrix.Translation((0.004 * jitter, 0.07 * kick, 0.02 * kick))
               @ about(XB_G, rigkit.rot(-14 * kick, 2 * jitter, 3 * kick + 2 * jitter)) @ XB_W)
         clav = {"l": (XB_CLAV["l"][0], XB_CLAV["l"][1] + 0.02 * kick, XB_CLAV["l"][2]), "r": (0, XB_CLAV["r"][1] + 0.04 * kick, 0)}
         k.pose(f, body(f, Wm, {"l": xb_left(), "r": xb_right()}, clav, (0, 0.035 * kick, 0.01 * kick), (-2.5 * kick, 0, 1.5 * kick)))
-    export("A_FP_Crossbow_Fire", combat.FIRE_LEN, markers=[("Release", combat.FIRE_RELEASE)])
+    export(name, combat.FIRE_LEN, markers=[("Release", combat.FIRE_RELEASE)])
 
-for fn in (spear_thrust, spear_swing, crossbow_fire):
+def crossbow_fire_fang():
+    crossbow_fire("A_FP_Crossbow_Fire_Fang", heavy=1.3)
+
+for fn in (spear_thrust, spear_swing, crossbow_fire, crossbow_fire_fang):
     if not WANT or fn.__name__ in WANT:
         fn()
 arm.animation_data.action = bpy.data.actions["A_FP_Fists_Idle"]

@@ -68,3 +68,7 @@ Art/Environment/Basement/Blender/*.blend filter=lfs diff=lfs merge=lfs -text
 Art/Player/FP_Arms/WeaponAnims/**/*.fbx filter=lfs diff=lfs merge=lfs -text
 Art/Player/FP_Arms/WeaponAnims/**/*.blend filter=lfs diff=lfs merge=lfs -text
 Art/Player/FP_Arms/WeaponAnims/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Art/Items/Loot/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Art/Items/Loot/**/*.blend filter=lfs diff=lfs merge=lfs -text
+Art/Weapons/Projectiles/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Art/Weapons/Projectiles/**/*.blend filter=lfs diff=lfs merge=lfs -text

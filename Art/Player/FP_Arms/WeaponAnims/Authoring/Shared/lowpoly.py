@@ -33,7 +33,9 @@ PALETTE = [
     ("roach", 0x9a5226), ("roach_light", 0xd8a868),
     # босс-лягушка «Земли»: язык и светлые спинные складки
     ("frog_tongue", 0xd8707a), ("frog_lime", 0x9cb83e),
-] + [(f"spare_{i}", 0x505050 + 0x040404 * (i % 8)) for i in range(61, 64)]
+    # лут «Канавы» и электроника: печатная плата
+    ("pcb_green", 0x1f6b3a),
+] + [(f"spare_{i}", 0x505050 + 0x040404 * (i % 8)) for i in range(62, 64)]
 SW = {name: i for i, (name, _) in enumerate(PALETTE)}
 N = 8
 
@@ -71,7 +73,7 @@ TOON_OVERRIDES = {                   # цвета оружия посочнее,
     "doll_blue": 0x3f7fe0, "grass_dry": 0xd2b664, "hypostome": 0xe0b673, "dew": 0xf4fbff,
     "brass": 0xe8a92c, "copper": 0xe0682e, "steel": 0xb4c3d4, "hair": 0x3d2414,
     "glass": 0xaef2ff, "plastic_yellow": 0xffc414, "spark": 0x63ecff, "coat": 0xd6d0c0,
-    "skin": 0xe8a985, "tape": 0xa7b2bd,
+    "skin": 0xe8a985, "tape": 0xa7b2bd, "pcb_green": 0x22894a,
 }
 
 def _toon_rgb(hexc):
