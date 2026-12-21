@@ -157,12 +157,74 @@ def led(mb):
         mb.tube([V((x, 0, 0.0)), V((x, 0, -0.01)), V((x + 0.01, -L * 0.6, -0.01)), V((x + 0.02, -L, -0.005))],
                 [0.006] * 4, 4, "steel", "root")
 
+# ---------- лут по локациям (2026-12-21): Земля — мусор (выше), Канава — пружины и медь, Подвал — электроника ----------
+
+def copper_pipe(mb):
+    """Обрезок медной трубки с патиной — второе остриё копья и прицел арбалета Канавы."""
+    a, b = V((0, 0.2, 0.035)), V((0, -0.16, 0.035))
+    mb.tube([a, a.lerp(b, 0.5), b], [0.035, 0.035, 0.035], 10, "copper", "root")
+    mb.tube([b, V((0, -0.22, 0.04)), V((0, -0.3, 0.05))], [0.035, 0.024, 0.0], 10, "copper", "root")   # косой срез
+    wk.ring(mb, a, (0, 1, 0), 0.035, 0.035, 0.007, "char", "root", seg=10)                          # тёмный торец
+    for y in (0.08, -0.06):
+        wk.ring(mb, V((0, y, 0.035)), (0, 1, 0), 0.037, 0.037, 0.006, "frog_lime", "root", seg=8)    # пятна патины
+
+def leaf_spring(mb):
+    """Рессора: три изогнутых стальных листа, стянутых медным хомутом, — вторые плечи арбалета Канавы."""
+    for k, ln in enumerate((1.0, 0.72, 0.45)):
+        pts = [V((-0.3 * ln, 0, 0.012 + 0.06 * ln ** 2 + k * 0.014)), V((-0.15 * ln, 0, 0.012 + 0.015 * ln + k * 0.014)),
+               V((0.0, 0, 0.012 + k * 0.014)), V((0.15 * ln, 0, 0.012 + 0.015 * ln + k * 0.014)),
+               V((0.3 * ln, 0, 0.012 + 0.06 * ln ** 2 + k * 0.014))]
+        wk.splinter(mb, pts, [0.03 * (0.9 + 0.1 * ln)] * 5, "steel", "root", flat=0.25, jitter=0, twist=0, seed=60 + k)
+    mb.box(V((-0.03, 0, 0.03)), (1, 0, 0), (0, 1, 0), 0.06, 0.04, 0.03, sw="copper", bone="root", bevel=0.006)
+
+def clock_spring(mb):
+    """Заводная спираль из будильника — барабан арбалета Канавы."""
+    pts = []
+    for i in range(61):
+        t = i / 60
+        a = t * 2 * math.pi * 3.5
+        r = 0.02 + 0.09 * t
+        pts.append(V((r * math.cos(a), r * math.sin(a), 0.012)))
+    mb.tube(pts, [0.007] * len(pts), 4, "steel", "root")
+    mb.tube([pts[-1], pts[-1] + V((0.04, 0.03, 0)), pts[-1] + V((0.06, 0.02, 0.0))], [0.007] * 3, 4, "steel", "root")
+    mb.tube([V((0, 0, 0)), V((0, 0, 0.03))], [0.015, 0.015], 6, "brass", "root")                       # ось
+
+def electro_cap(mb):
+    """Электролитический конденсатор: синий бочонок, светлая полоса «−», крестик на торце, две ножки — копьё Подвала."""
+    mb.tube([V((0, 0.07, 0.03)), V((0, 0.065, 0.03)), V((0, -0.06, 0.03)), V((0, -0.07, 0.03))],
+            [0.024, 0.03, 0.03, 0.026], 10, "doll_blue", "root")
+    mb.box(V((0.028, -0.055, 0.03)), (0, 1, 0), (0, 0, 1), 0.11, 0.012, 0.004, sw="bandage", bone="root")
+    mb.tube([V((0, -0.07, 0.03)), V((0, -0.074, 0.03))], [0.024, 0.0], 10, "steel", "root")
+    for dx, L in ((-0.01, 0.17), (0.01, 0.13)):
+        mb.tube([V((dx, 0.07, 0.03)), V((dx, 0.07 + L * 0.5, 0.02)), V((dx * 2, 0.07 + L, 0.005))], [0.004] * 3, 4,
+                "steel", "root")
+
+def dc_motor(mb):
+    """Моторчик от игрушки: стальной корпус, медный торец с щёточками, вал с шестерёнкой — барабан арбалета Подвала."""
+    mb.tube([V((0, 0.07, 0.05)), V((0, 0.065, 0.05)), V((0, -0.06, 0.05)), V((0, -0.065, 0.05))],
+            [0.04, 0.05, 0.05, 0.04], 12, "steel", "root")
+    mb.tube([V((0, 0.07, 0.05)), V((0, 0.085, 0.05))], [0.038, 0.032], 12, "brass", "root")
+    for s in (-1, 1):
+        mb.box(V((s * 0.022, 0.09, 0.05)), (0, 1, 0), (1, 0, 0), 0.03, 0.006, 0.012, sw="copper", bone="root")
+    mb.tube([V((0, -0.065, 0.05)), V((0, -0.11, 0.05))], [0.006] * 2, 5, "steel", "root")
+    wk.gear(mb, V((0, -0.11, 0.05)), (0, 1, 0), 0.045, 10, 0.008, "brass", "root", up=(0, 0, 1), spokes=0)
+    for sw, dz in (("cap_red", 0.012), ("char", -0.012)):
+        mb.tube([V((0.015, 0.09, 0.05 + dz)), V((0.07, 0.16, 0.02 + dz)), V((0.1, 0.2, 0.006))], [0.006] * 3, 4, sw, "root")
+
 LOOT = [("Tape", tape), ("Gear", gear), ("RazorShard", razor), ("BearingBall", ball), ("GlassBead", bead),
         ("Hair", hair), ("CopperWire", wire), ("Capacitor", capacitor), ("Bandage", bandage),
         ("TickChitin", chitin), ("MosquitoNeedle", proboscis),
         ("SnakeFang", snake_fang), ("SnakeSkin", snake_scale), ("LizardPlate", lizard_plate),
         ("ToadGland", toad_gland), ("FrogWeb", frog_web),
-        ("Spring", spring), ("CircuitBoard", circuit), ("CoinBattery", battery), ("LED", led)]
+        ("Spring", spring), ("CircuitBoard", circuit), ("CoinBattery", battery), ("LED", led),
+        ("CopperPipe", copper_pipe), ("LeafSpring", leaf_spring), ("ClockSpring", clock_spring),
+        ("ElectroCap", electro_cap), ("DCMotor", dc_motor)]
+# Какой лут на какой локации (для README и иконок): Земля — мусор, Канава — пружины/медь, Подвал — электроника.
+TIERS = {"Earth": ["Tape", "Gear", "RazorShard", "BearingBall", "GlassBead", "Hair", "CopperWire", "Capacitor", "Bandage",
+                   "TickChitin", "MosquitoNeedle"],
+         "Ditch": ["Spring", "CopperPipe", "LeafSpring", "ClockSpring",
+                   "SnakeFang", "SnakeSkin", "LizardPlate", "ToadGland", "FrogWeb"],
+         "Basement": ["CircuitBoard", "CoinBattery", "LED", "ElectroCap", "DCMotor"]}
 ONLY = [a for a in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else []   # -- SnakeFang ... — только эти
 
 lp.clear_scene()

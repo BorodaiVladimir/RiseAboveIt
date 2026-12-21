@@ -40,3 +40,13 @@ BP и таблицы не менялись. Нужно:
 - `Authoring/Weapons/build_projectiles.py` собирает снаряды и клык в желобе. Общая форма клыка — `weapon_parts.fang`.
 - `Authoring/Loot/ue_import_ditch_loot.py` импортирует всё перечисленное в UE 5.8. Статика идёт с масштабом 1: Interchange сам переводит метры в сантиметры.
 - `Preview/Loot_Ditch_Tech_sheet.png` — лист новых предметов.
+
+## 21.12: лут по локациям
+
+| Локация | Лут | Идёт в улучшения |
+|---|---|---|
+| Земля | мусор: Tape, Gear, RazorShard, BearingBall, GlassBead, Hair, CopperWire, Capacitor, Bandage; с мобов TickChitin, MosquitoNeedle | оружие Земли |
+| Канава | пружины и медь: Spring, **CopperPipe**, **LeafSpring**, **ClockSpring**; с мобов SnakeFang, SnakeSkin, LizardPlate, ToadGland, FrogWeb | оружие Канавы (`Art/Weapons/Sewer`) |
+| Подвал | электроника: CircuitBoard, CoinBattery, LED, **ElectroCap**, **DCMotor** | оружие Подвала (`Art/Weapons/Basement`) |
+
+Новые (жирные): `Content/RiseAboveIt/Loot/SM_Loot_*`, иконки `Content/UI/Images/Icons/Loot/T_UI_Loot_*`, силуэты `.../Silhouettes/T_UI_Loot_*_Mask`. FBX — `FBX/`, превью — `Preview/Loot_Location_Tiers_new.png`. Список по локациям — `TIERS` в `Authoring/Loot/build_loot.py`.

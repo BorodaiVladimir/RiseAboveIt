@@ -29,7 +29,8 @@ if mode=='loot':
  source=ROOT/'Loot/Loot.blend';sc,cam,original=setup(source,'Loot_UI_Source.blend');objects=[o for o in bpy.data.objects if o.type=='MESH'];items={};sc.render.resolution_x=sc.render.resolution_y=512
  directions={'Tape':(.35,-.8,1.6),'Gear':(.12,-.18,2),'RazorShard':(.22,-.38,2),'BearingBall':(1,-1,1.1),'GlassBead':(.9,-1.3,1.0),'Hair':(.12,-.25,1.8),'CopperWire':(.6,-1.0,1.1),'Capacitor':(.55,-1.1,1.2),'Bandage':(.2,-1.0,1.3),'TickChitin':(.18,-.75,1.6),'MosquitoNeedle':(.2,-.3,2.),
   'SnakeFang':(1.6,-.5,.45),'SnakeSkin':(.25,-.7,1.6),'LizardPlate':(.45,-1.0,1.0),'ToadGland':(.5,-1.0,1.0),'FrogWeb':(.15,-.6,1.7),
-  'Spring':(.9,-.5,1.1),'CircuitBoard':(.3,-.8,1.5),'CoinBattery':(.35,-.6,1.4),'LED':(.9,-1.1,.7)}
+  'Spring':(.9,-.5,1.1),'CircuitBoard':(.3,-.8,1.5),'CoinBattery':(.35,-.6,1.4),'LED':(.9,-1.1,.7),
+  'CopperPipe':(.9,-.6,.9),'LeafSpring':(.4,-1,.8),'ClockSpring':(.3,-.5,1.5),'ElectroCap':(.9,-.7,.9),'DCMotor':(.9,-.8,.9)}
  only=args[1:]
  for obj in objects:obj.hide_render=True;obj.location=(0,0,0)
  for obj in objects:

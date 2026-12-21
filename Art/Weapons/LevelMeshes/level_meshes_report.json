@@ -83,7 +83,7 @@
   "L0": {
    "verts": 818,
    "tris": 1580,
-   "removed": 1728,
+   "removed": 2544,
    "hidden_parts": [
     "upg1",
     "upg2",
@@ -91,36 +91,36 @@
    ]
   },
   "L1": {
-   "verts": 1270,
-   "tris": 2344,
-   "removed": 1276,
+   "verts": 1947,
+   "tris": 3694,
+   "removed": 1415,
    "hidden_parts": [
     "upg2",
     "upg3"
    ]
   },
   "L2": {
-   "verts": 1780,
-   "tris": 3196,
-   "removed": 766,
+   "verts": 2544,
+   "tris": 4732,
+   "removed": 818,
    "hidden_parts": [
     "upg3"
    ]
   },
   "L3": {
-   "verts": 2330,
-   "tris": 4144,
+   "verts": 3146,
+   "tris": 5780,
    "removed": 216,
    "hidden_parts": []
   },
-  "full_mesh_verts": 2546,
+  "full_mesh_verts": 3362,
   "bones": 112
  },
  "SK_Crossbow_Sewer": {
   "L0": {
    "verts": 1108,
    "tris": 2108,
-   "removed": 1729,
+   "removed": 2117,
    "hidden_parts": [
     "string2_l",
     "string2_r",
@@ -130,9 +130,9 @@
    ]
   },
   "L1": {
-   "verts": 1454,
-   "tris": 2644,
-   "removed": 1383,
+   "verts": 1530,
+   "tris": 2792,
+   "removed": 1695,
    "hidden_parts": [
     "string2_l",
     "string2_r",
@@ -141,9 +141,9 @@
    ]
   },
   "L2": {
-   "verts": 1977,
-   "tris": 3482,
-   "removed": 860,
+   "verts": 2261,
+   "tris": 4054,
+   "removed": 964,
    "hidden_parts": [
     "string2_l",
     "string2_r",
@@ -151,12 +151,92 @@
    ]
   },
   "L3": {
-   "verts": 2621,
-   "tris": 4574,
+   "verts": 3009,
+   "tris": 5354,
    "removed": 216,
    "hidden_parts": []
   },
-  "full_mesh_verts": 2837,
+  "full_mesh_verts": 3225,
+  "bones": 122
+ },
+ "SK_Spear_Basement": {
+  "L0": {
+   "verts": 841,
+   "tris": 1614,
+   "removed": 2274,
+   "hidden_parts": [
+    "upg1",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L1": {
+   "verts": 1343,
+   "tris": 2454,
+   "removed": 1772,
+   "hidden_parts": [
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L2": {
+   "verts": 1919,
+   "tris": 3418,
+   "removed": 1196,
+   "hidden_parts": [
+    "upg3"
+   ]
+  },
+  "L3": {
+   "verts": 2899,
+   "tris": 5190,
+   "removed": 216,
+   "hidden_parts": []
+  },
+  "full_mesh_verts": 3115,
+  "bones": 112
+ },
+ "SK_Crossbow_Basement": {
+  "L0": {
+   "verts": 1087,
+   "tris": 2094,
+   "removed": 2184,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg1",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L1": {
+   "verts": 1486,
+   "tris": 2728,
+   "removed": 1785,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg2",
+    "upg3"
+   ]
+  },
+  "L2": {
+   "verts": 2379,
+   "tris": 4282,
+   "removed": 892,
+   "hidden_parts": [
+    "string2_l",
+    "string2_r",
+    "upg3"
+   ]
+  },
+  "L3": {
+   "verts": 3055,
+   "tris": 5422,
+   "removed": 216,
+   "hidden_parts": []
+  },
+  "full_mesh_verts": 3271,
   "bones": 122
  }
 }
