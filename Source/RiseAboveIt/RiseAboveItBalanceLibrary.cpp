@@ -4,6 +4,7 @@
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
+#include "Components/Button.h"
 #include "Components/HorizontalBox.h"
 #include "Components/Image.h"
 #include "Components/PanelWidget.h"
@@ -34,6 +35,8 @@ namespace
 	const TCHAR* CostWidgetPath = TEXT("/Game/UI/WBP_ResourceCost.WBP_ResourceCost_C");
 	const TCHAR* InventorySlotPath = TEXT("/Game/UI/WBP_InventorySlot.WBP_InventorySlot_C");
 	const FName FrogRatchetId(TEXT("FrogRatchet"));
+	const FName MouseLureId(TEXT("MouseLure"));
+	const FName GrowthInjectionId(TEXT("GrowthInjection"));
 
 	struct FInventoryItemInfo
 	{
@@ -66,6 +69,8 @@ namespace
 		{ FName(TEXT("FrogRatchet")), TEXT("Трещотка"), TEXT("FrogRatchet") },
 		{ FName(TEXT("FrogDNA")), TEXT("ДНК лягушки"), TEXT("FrogDNA") },
 		{ FName(TEXT("RatDNA")), TEXT("ДНК крысы"), TEXT("RatDNA") },
+		{ FName(TEXT("MouseLure")), TEXT("Приманка для крысы"), TEXT("MouseLure") },
+		{ FName(TEXT("GrowthInjection")), TEXT("Инъекция роста"), TEXT("GrowthInjection") },
 	};
 
 	const FName CraftResources[] = {
@@ -247,6 +252,10 @@ namespace
 
 	UTexture2D* LoadIconByName(const FString& IconName)
 	{
+		if (IconName == TEXT("GrowthInjection"))
+		{
+			return LoadObject<UTexture2D>(nullptr, TEXT("/Game/UI/Images/Icons/Injectors/T_Icon_Injector_Frog.T_Icon_Injector_Frog"));
+		}
 		const FString Path = FString::Printf(
 			TEXT("/Game/UI/Images/Icons/Loot/T_UI_Loot_%s.T_UI_Loot_%s"),
 			*IconName,
@@ -449,38 +458,44 @@ namespace
 		}
 	}
 
-	bool FrogIntroDone()
+	// Канава определяется так же, как в WBP_CraftingMenu: по имени уровня.
+	bool IsDitchLevel(const UObject* WorldContextObject)
 	{
-		UClass* FrogClass = LoadClass<AActor>(nullptr, TEXT("/Game/RiseAboveIt/Mobs/FrogBoss/BP_FrogBoss_new.BP_FrogBoss_new_C"));
-		if (!FrogClass)
+		return WorldContextObject
+			&& UGameplayStatics::GetCurrentLevelName(WorldContextObject, true).Contains(TEXT("L_Arena_Ditch"));
+	}
+
+	AActor* FindBoss(const UObject* WorldContextObject, bool bRat)
+	{
+		UClass* BossClass = LoadClass<AActor>(nullptr, bRat
+			? TEXT("/Game/RiseAboveIt/Mobs/RatBoss/BP_RatBoss.BP_RatBoss_C")
+			: TEXT("/Game/RiseAboveIt/Mobs/FrogBoss/BP_FrogBoss_new.BP_FrogBoss_new_C"));
+		return BossClass ? UGameplayStatics::GetActorOfClass(WorldContextObject, BossClass) : nullptr;
+	}
+
+	bool BossIntroDone(const UObject* WorldContextObject, bool bRat)
+	{
+		AActor* Boss = FindBoss(WorldContextObject, bRat);
+		if (!Boss)
 		{
-			return false;
+			// Крыса стоит на уровне с начала: если её нет, она уже убита.
+			return bRat;
 		}
-		UWorld* World = nullptr;
-		if (GEngine)
+		const FBoolProperty* Property = FindFProperty<FBoolProperty>(Boss->GetClass(), TEXT("bIntroDone"));
+		return Property && Property->GetPropertyValue_InContainer(Boss);
+	}
+
+	UTextBlock* MenuText(UUserWidget* Menu, const TCHAR* Name)
+	{
+		return Menu ? Cast<UTextBlock>(Menu->GetWidgetFromName(Name)) : nullptr;
+	}
+
+	void SetMenuText(UUserWidget* Menu, const TCHAR* Name, const FString& Text)
+	{
+		if (UTextBlock* Block = MenuText(Menu, Name))
 		{
-			for (const FWorldContext& Context : GEngine->GetWorldContexts())
-			{
-				if (Context.World() && (Context.WorldType == EWorldType::PIE || Context.WorldType == EWorldType::Game || Context.WorldType == EWorldType::Editor))
-				{
-					World = Context.World();
-					if (Context.WorldType == EWorldType::PIE || Context.WorldType == EWorldType::Game)
-					{
-						break;
-					}
-				}
-			}
+			Block->SetText(FText::FromString(Text));
 		}
-		AActor* Frog = World ? UGameplayStatics::GetActorOfClass(World, FrogClass) : nullptr;
-		if (!Frog)
-		{
-			return false;
-		}
-		if (FBoolProperty* Property = FindFProperty<FBoolProperty>(Frog->GetClass(), TEXT("bIntroDone")))
-		{
-			return Property->GetPropertyValue_InContainer(Frog);
-		}
-		return false;
 	}
 
 	bool ReadInventory(AActor* Character, TMap<FName, int32>& OutInventory)
@@ -752,7 +767,8 @@ void URiseAboveItBalanceLibrary::RefreshInventory(UObject* WorldContextObject)
 	TSet<FName> Drawn;
 	auto AddRow = [&](FName Id, int32 Amount)
 	{
-		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass || Id == FrogRatchetId)
+		// Предметы призыва не ресурсы: их показывают подсказка внизу и плашка «4» в HUD.
+		if (Amount <= 0 || Drawn.Contains(Id) || !SlotClass || Id == FrogRatchetId || Id == MouseLureId)
 		{
 			return;
 		}
@@ -763,6 +779,10 @@ void URiseAboveItBalanceLibrary::RefreshInventory(UObject* WorldContextObject)
 			return;
 		}
 		UTexture2D* Icon = LoadResourceIcon(Id);
+		if (Id == GrowthInjectionId && IsDitchLevel(InventoryWidget))
+		{
+			Icon = LoadObject<UTexture2D>(nullptr, TEXT("/Game/UI/Images/Icons/Injectors/T_Icon_Injector_Rat.T_Icon_Injector_Rat"));
+		}
 		const FText Label = InventoryLabel(Id);
 		SetNamedName(SlotWidget, TEXT("SlotItemName"), FName(*Label.ToString()));
 		SetNamedInt(SlotWidget, TEXT("SlotItemAmount"), Amount);
@@ -795,13 +815,39 @@ void URiseAboveItBalanceLibrary::RefreshInventory(UObject* WorldContextObject)
 
 	if (UTextBlock* Hint = Cast<UTextBlock>(InventoryWidget->GetWidgetFromName(TEXT("InventoryHint"))))
 	{
-		const bool bHasRatchet = InventoryCount(Inventory, FrogRatchetId) > 0;
-		Hint->SetText(FText::FromString(bHasRatchet
-			? TEXT("4 — взять трещотку, ЛКМ — призвать. Tab — закрыть")
-			: TEXT("Tab — закрыть")));
+		const bool bDitch = IsDitchLevel(InventoryWidget);
+		FString HintText;
+		if (InventoryCount(Inventory, bDitch ? MouseLureId : FrogRatchetId) > 0)
+		{
+			HintText += bDitch
+				? TEXT("4 — взять приманку, ЛКМ — призвать\n")
+				: TEXT("4 — взять трещотку, ЛКМ — призвать\n");
+		}
+		if (InventoryCount(Inventory, GrowthInjectionId) > 0)
+		{
+			HintText += TEXT("5 — вколоть инъекцию\n");
+		}
+		HintText += TEXT("Tab — закрыть");
+		Hint->SetText(FText::FromString(HintText));
 	}
 }
 
+FName URiseAboveItBalanceLibrary::GetSummonItem(const UObject* WorldContextObject)
+{
+	return IsDitchLevel(WorldContextObject) ? MouseLureId : FrogRatchetId;
+}
+
+FName URiseAboveItBalanceLibrary::GetSummonRecipe(const UObject* WorldContextObject)
+{
+	return IsDitchLevel(WorldContextObject) ? FName(TEXT("RatCraft")) : FName(TEXT("FrogCraft"));
+}
+
+bool URiseAboveItBalanceLibrary::IsDitchArena(const UObject* WorldContextObject)
+{
+	return IsDitchLevel(WorldContextObject);
+}
+
+// 0 — нет ресурсов, 1 — готово, 3 — босс уже призван, 4 — предмет уже есть
 int32 URiseAboveItBalanceLibrary::HandleFrogSummonClick(AActor* Character)
 {
 	TMap<FName, int32> Inventory;
@@ -809,34 +855,126 @@ int32 URiseAboveItBalanceLibrary::HandleFrogSummonClick(AActor* Character)
 	{
 		return 0;
 	}
-
-	if (FrogIntroDone())
+	if (BossIntroDone(Character, IsDitchLevel(Character)))
 	{
 		return 3;
 	}
-
-	if (InventoryCount(Inventory, FrogRatchetId) > 0)
+	const FName Item = GetSummonItem(Character);
+	if (InventoryCount(Inventory, Item) > 0)
 	{
 		return 4;
 	}
-
-	if (!CanAffordCraft(Inventory, FName(TEXT("FrogCraft"))))
+	const FName Recipe = GetSummonRecipe(Character);
+	if (!CanAffordCraft(Inventory, Recipe))
 	{
 		return 0;
 	}
-
-	SpendCraft(Inventory, FName(TEXT("FrogCraft")));
-	for (const FName Resource : CraftResources)
-	{
-		const int32* Value = Inventory.Find(Resource);
-		if (Value)
-		{
-			WriteInventoryValue(Character, Resource, *Value);
-		}
-	}
-	WriteInventoryValue(Character, FrogRatchetId, 1);
+	SpendCraftActor(Character, Recipe);
+	WriteInventoryValue(Character, Item, 1);
 	RefreshInventory(Character);
 	return 1;
+}
+
+int32 URiseAboveItBalanceLibrary::HandleInjectionClick(AActor* Character)
+{
+	TMap<FName, int32> Inventory;
+	if (!ReadInventory(Character, Inventory))
+	{
+		return 0;
+	}
+	if (InventoryCount(Inventory, GrowthInjectionId) > 0)
+	{
+		return 4;
+	}
+	const FName Recipe = IsDitchLevel(Character) ? FName(TEXT("GrowthInjectionSewer")) : FName(TEXT("GrowthInjection"));
+	if (!CanAffordCraft(Inventory, Recipe))
+	{
+		return 0;
+	}
+	SpendCraftActor(Character, Recipe);
+	WriteInventoryValue(Character, GrowthInjectionId, 1);
+	RefreshInventory(Character);
+	return 1;
+}
+
+void URiseAboveItBalanceLibrary::UpdateSummonButton(UUserWidget* Menu)
+{
+	UButton* Button = Menu && IsDitchLevel(Menu) ? Cast<UButton>(Menu->GetWidgetFromName(TEXT("FrogSpawn"))) : nullptr;
+	if (!Button)
+	{
+		return;
+	}
+	if (Button->GetVisibility() != ESlateVisibility::Visible)
+	{
+		Button->SetVisibility(ESlateVisibility::Visible);
+	}
+	const FText Label = InventoryLabel(MouseLureId);
+	UTextBlock* Text = Cast<UTextBlock>(Button->GetContent());
+	if (Text && !Text->GetText().EqualTo(Label))
+	{
+		Text->SetText(Label);
+	}
+}
+
+void URiseAboveItBalanceLibrary::ApplySummonInfo(UUserWidget* Menu)
+{
+	if (!Menu || !IsDitchLevel(Menu))
+	{
+		return;
+	}
+	int32 Health = 900;
+	if (AActor* Rat = FindBoss(Menu, true))
+	{
+		if (const FNumericProperty* Property = FindFProperty<FNumericProperty>(Rat->GetClass(), TEXT("MaxHealth")))
+		{
+			Health = FMath::RoundToInt32(Property->GetFloatingPointPropertyValue(Property->ContainerPtrToValuePtr<void>(Rat)));
+		}
+	}
+	SetMenuText(Menu, TEXT("Title"), TEXT("Призыв Крысы"));
+	SetMenuText(Menu, TEXT("Description"), TEXT("Прибежит на запах сыра!"));
+	SetMenuText(Menu, TEXT("Damage"), FString::Printf(TEXT("Здоровье: %d"), Health));
+}
+
+void URiseAboveItBalanceLibrary::ShowCraftAnswer(UUserWidget* Menu, FName Item, int32 Code)
+{
+	HideCraftAnswer(Menu);
+	if (Code == 0)
+	{
+		if (UTextBlock* Warning = MenuText(Menu, TEXT("CraftWarning")))
+		{
+			Warning->SetVisibility(ESlateVisibility::Visible);
+		}
+		return;
+	}
+	const bool bInjection = Item == GrowthInjectionId;
+	FString Text = TEXT("Крыса уже приходила");
+	if (Code == 1)
+	{
+		Text = bInjection ? TEXT("Инъекция готова. Закрой меню и нажми 5") : TEXT("Приманка готова. Закрой меню и нажми 4");
+	}
+	else if (Code == 4)
+	{
+		Text = bInjection ? TEXT("Инъекция уже есть. Закрой меню и нажми 5") : TEXT("Приманка уже есть. Закрой меню и нажми 4");
+	}
+	if (UTextBlock* Result = MenuText(Menu, TEXT("CraftResult")))
+	{
+		Result->SetText(FText::FromString(Text));
+		Result->SetColorAndOpacity(FSlateColor(Code == 1
+			? FLinearColor(0.710f, 0.949f, 0.239f, 1.f)
+			: FLinearColor(0.910f, 0.902f, 0.871f, 1.f)));
+		Result->SetVisibility(ESlateVisibility::Visible);
+	}
+}
+
+void URiseAboveItBalanceLibrary::HideCraftAnswer(UUserWidget* Menu)
+{
+	for (const TCHAR* Name : { TEXT("CraftWarning"), TEXT("CraftResult") })
+	{
+		if (UTextBlock* Block = MenuText(Menu, Name))
+		{
+			Block->SetVisibility(ESlateVisibility::Collapsed);
+		}
+	}
 }
 
 void URiseAboveItBalanceLibrary::DropMobLoot(AActor* Mob, FName MobId)
