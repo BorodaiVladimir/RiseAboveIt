@@ -64,6 +64,8 @@ namespace
 		{ FName(TEXT("CoinBattery")), TEXT("Батарейка-таблетка"), TEXT("CoinBattery") },
 		{ FName(TEXT("LED")), TEXT("Светодиод"), TEXT("LED") },
 		{ FName(TEXT("FrogRatchet")), TEXT("Трещотка"), TEXT("FrogRatchet") },
+		{ FName(TEXT("FrogDNA")), TEXT("ДНК лягушки"), TEXT("FrogDNA") },
+		{ FName(TEXT("RatDNA")), TEXT("ДНК крысы"), TEXT("RatDNA") },
 	};
 
 	const FName CraftResources[] = {
@@ -87,6 +89,8 @@ namespace
 		FName(TEXT("CircuitBoard")),
 		FName(TEXT("CoinBattery")),
 		FName(TEXT("LED")),
+		FName(TEXT("FrogDNA")),
+		FName(TEXT("RatDNA")),
 	};
 
 	UDataTable* LoadBalanceTable(const TCHAR* Path)
@@ -140,6 +144,8 @@ namespace
 		if (Key == FName(TEXT("CircuitBoard"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_CircuitBoard.BP_Loot_CircuitBoard_C");
 		if (Key == FName(TEXT("CoinBattery"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_CoinBattery.BP_Loot_CoinBattery_C");
 		if (Key == FName(TEXT("LED"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_LED.BP_Loot_LED_C");
+		if (Key == FName(TEXT("FrogDNA"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_FrogDNA.BP_Loot_FrogDNA_C");
+		if (Key == FName(TEXT("RatDNA"))) return TEXT("/Game/FirstPerson/Loot_BPs/BP_Loot_RatDNA.BP_Loot_RatDNA_C");
 		return nullptr;
 	}
 
@@ -234,6 +240,8 @@ namespace
 		if (Key == FName(TEXT("CircuitBoard"))) return Row.CircuitBoard;
 		if (Key == FName(TEXT("CoinBattery"))) return Row.CoinBattery;
 		if (Key == FName(TEXT("LED"))) return Row.LED;
+		if (Key == FName(TEXT("FrogDNA"))) return Row.FrogDNA;
+		if (Key == FName(TEXT("RatDNA"))) return Row.RatDNA;
 		return 0;
 	}
 

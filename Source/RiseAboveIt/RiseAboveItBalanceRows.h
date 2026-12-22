@@ -77,6 +77,12 @@ struct FCraftRecipeRow : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
 	int32 LED = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft", meta = (ToolTip = "ДНК лягушки: падает с босса Земли, нужна для инъекции роста."))
+	int32 FrogDNA = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft", meta = (ToolTip = "ДНК крысы: падает с босса Канавы, нужна для инъекции роста."))
+	int32 RatDNA = 0;
 };
 
 USTRUCT(BlueprintType)
