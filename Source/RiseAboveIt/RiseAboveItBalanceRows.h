@@ -50,4 +50,49 @@ struct FCraftRecipeRow : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
 	int32 Tape = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 SnakeFang = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 SnakeSkin = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 LizardPlate = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 ToadGland = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 FrogWeb = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 Spring = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 CircuitBoard = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 CoinBattery = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Craft")
+	int32 LED = 0;
+};
+
+USTRUCT(BlueprintType)
+struct FMobDropRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drop", meta = (ToolTip = "Кто роняет: Tick, Mosquito или FrogBoss. Несколько строк с одним Mob — несколько независимых дропов."))
+	FName Mob;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drop", meta = (ToolTip = "Что выпадает: Chitin, Gear, MosquitoNeedle, Tape и другие предметы лута."))
+	FName Item;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drop", meta = (ToolTip = "Сколько штук даёт этот выпавший предмет."))
+	int32 Count = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Drop", meta = (ToolTip = "Шанс этого предмета в процентах, от 0 до 100. Каждая строка бросается отдельно."))
+	float Chance = 0.f;
 };
